@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --ink: #141b2d;
+  --ink-muted: #5a6275;
+  --rule: #e6e2da;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-legal {
+  font-family: Georgia, "Times New Roman", Cambria, serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local runtime cache
+.cache/
+
+# Environment & secrets (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
