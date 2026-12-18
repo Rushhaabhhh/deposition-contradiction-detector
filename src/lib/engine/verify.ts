@@ -1,7 +1,14 @@
 import type { Extraction, RawClaim } from "../schema";
-import { classifyHedges, commitmentOf, hasNonMemoryCue } from "./hedges";
-import { locateQuote, normalizeForMatch } from "./parse";
-import { parseQuantityInterval, parseTimeInterval, parseWindow } from "./time";
+import {
+  classifyHedges,
+  commitmentOf,
+  hasNonMemoryCue,
+  locateQuote,
+  normalizeForMatch,
+  parseQuantityInterval,
+  parseTimeInterval,
+  parseWindow,
+} from "./text";
 import type { Claim, ParsedTranscript, ReviewItem, Side } from "./types";
 
 /**
@@ -106,8 +113,10 @@ export function verifyExtraction(
     const { value: commitment, cue } = commitmentOf(hedges);
 
     let answerType = raw.answerType;
-    let stability: Claim["stability"] = "single";
-    let stabilityNote: string | null = check ? "Only one of the two extraction runs produced this statement." : "No second extraction run was available.";
+    // When a second extraction pass is provided, start as "single" until confirmed;
+    // in single-pass fast mode (check === null), treat verified verbatim claims as "stable".
+    let stability: Claim["stability"] = check ? "single" : "stable";
+    let stabilityNote: string | null = check ? "Only one of the two extraction runs produced this statement." : null;
 
     // Scalar claims whose value cannot be parsed are not machine-comparable.
     if ((answerType === "time" || answerType === "quantity") && !value) {

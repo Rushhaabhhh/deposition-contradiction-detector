@@ -1,6 +1,6 @@
+import { findSampleCase } from "@/data/samples";
 import { normalizeForMatch, orderTranscripts, runEngine, verifyExtraction } from "../engine";
 import type { AnalysisResult, ParsedTranscript } from "../engine/types";
-import { findReplayFixture } from "../fixtures";
 import {
   AlignmentSchema,
   ExtractionSchema,
@@ -28,12 +28,17 @@ import {
   SMOKE_SYSTEM,
   smokePrompt,
 } from "./prompts";
-import { callStructured, getConfiguredProviders, type ProviderConfig } from "./providers";
+import {
+  callStructured,
+  getConfiguredProviders,
+  type ProviderConfig,
+  type SessionKeyOverride,
+} from "./providers";
 
 export class NeedsApiKeyError extends Error {
   constructor() {
     super(
-      "No LLM API key is configured. Add ANTHROPIC_API_KEY (or OPENAI_API_KEY / GEMINI_API_KEY) to .env.local to analyze custom transcripts, or select one of the bundled sample cases to run in Reference Replay mode.",
+      "No LLM API key is configured. Add a key via the in-app API Key dialog (session-only) or in .env.local to analyze custom transcripts, or choose one of the 6 bundled cases.",
     );
     this.name = "NeedsApiKeyError";
   }
@@ -41,37 +46,50 @@ export class NeedsApiKeyError extends Error {
 
 export interface AnalyzeOptions {
   preferLive?: boolean;
+  sessionKey?: SessionKeyOverride | null;
+  /** Optional thorough mode (runs dual-pass + smoke cross-check even with 1 provider). Default: fast 2-round-trip mode! */
+  thorough?: boolean;
+  signal?: AbortSignal;
   onProgress?: (stage: string, detail: string) => void;
 }
 
-const CHUNK_THRESHOLD = 12;
-const CHUNK_SIZE = 10;
+const CHUNK_TURN_THRESHOLD = 18;
+const CHUNK_WORD_THRESHOLD = 6_000;
+const CHUNK_SIZE = 12;
 const CHUNK_OVERLAP = 2;
 const MAX_CONCURRENCY = 4;
+
+function wordCount(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
 
 /**
  * Extracts claims from a single transcript blindly.
  * - Uses per-transcript extraction cache so editing Dep II never re-extracts Dep I.
- * - Automatically chunks transcripts > 12 turns into overlapping 10-turn windows
- *   with bounded concurrency, deduplicating claims by (turn, normalized quote).
+ * - Uses map-reduce chunking ONLY when a transcript exceeds 18 turns or 6,000 words.
  */
 async function extractTranscript(
   provider: ProviderConfig,
   transcript: ParsedTranscript,
   variant: "primary" | "check",
   onCall: () => void,
+  signal?: AbortSignal,
 ): Promise<Extraction> {
   const key = extractionCacheKey(transcript.raw, `${provider.id}:${provider.model}`, variant);
   const cached = readExtractionCache(key);
   if (cached) return cached;
 
+  const needsChunking =
+    transcript.turns.length > CHUNK_TURN_THRESHOLD || wordCount(transcript.raw) > CHUNK_WORD_THRESHOLD;
+
   let result: Extraction;
-  if (transcript.turns.length <= CHUNK_THRESHOLD) {
+  if (!needsChunking) {
     result = await callStructured(
       provider,
       extractionSystem(variant),
       extractionPrompt(transcript, variant),
       ExtractionSchema,
+      signal,
     );
     onCall();
   } else {
@@ -94,6 +112,7 @@ async function extractTranscript(
             extractionSystem(variant),
             extractionPrompt(win, variant),
             ExtractionSchema,
+            signal,
           );
           onCall();
           return out;
@@ -119,6 +138,12 @@ async function extractTranscript(
   return result;
 }
 
+/**
+ * Fast, lean 2-round-trip pipeline (3 calls default; 2 calls when Dep I is cached):
+ *   Round-trip 1 (parallel, blind): Extract Earlier + Extract Later
+ *   Round-trip 2 (answer-blind):    Align QUDs (+ optional smoke check if 2nd provider configured)
+ *   Deterministic Judge (code):     Verify quotes, halos, hedges, set algebra, STN, D×C×R×G
+ */
 export async function analyzeTranscripts(
   transcriptA: string,
   transcriptB: string,
@@ -126,6 +151,7 @@ export async function analyzeTranscripts(
 ): Promise<AnalysisResult> {
   const started = Date.now();
   const emit = options.onProgress ?? (() => {});
+  const { signal } = options;
 
   emit("parsing", "Parsing Q/A turns, citations, and chronological order…");
   const { earlier, later } = orderTranscripts(transcriptA, transcriptB);
@@ -141,16 +167,16 @@ export async function analyzeTranscripts(
     later: sha256Short(later.raw),
   };
 
-  const providers = getConfiguredProviders();
-  const fixture = findReplayFixture(transcriptA, transcriptB);
+  const providers = getConfiguredProviders(options.sessionKey);
+  const fixture = findSampleCase(transcriptA, transcriptB);
 
   if (fixture && (!providers.length || !options.preferLive)) {
     emit("scoring", "Computing deterministic verdicts and score ledgers…");
     return runEngine(transcriptA, transcriptB, fixture.outputs, {
       mode: "replay",
       replayNote: providers.length
-        ? `Reference replay for “${fixture.title}” (toggle Live LLM to re-run with ${providers[0].label}).`
-        : `Reference replay for “${fixture.title}” — LLM outputs are recorded; every verdict and confidence score is computed live by the deterministic engine.`,
+        ? `Sample Mode for “${fixture.title}” (enable Force live AI to re-run with ${providers[0].label}).`
+        : `Sample Mode for “${fixture.title}” — LLM outputs are recorded; every verdict and score is computed live in code.`,
       providers: [fixture.recordedWith],
       llmCalls: 0,
       durationMs: Math.max(1, Date.now() - started),
@@ -165,16 +191,21 @@ export async function analyzeTranscripts(
   }
 
   const primary = providers[0];
+  const hasDistinctSecondary = providers.length > 1;
+  const runDualPass = Boolean(options.thorough || hasDistinctSecondary);
   const secondary = providers[1] ?? primary;
-  const providerKey = `${primary.id}:${primary.model}|${secondary.id}:${secondary.model}`;
+
+  const providerKey = runDualPass
+    ? `${primary.id}:${primary.model}|${secondary.id}:${secondary.model}|dual`
+    : `${primary.id}:${primary.model}|fast`;
   const key = cacheKey(earlier.raw, later.raw, providerKey);
 
   const cached = readCache(key);
   if (cached) {
-    emit("scoring", "Loaded cached extraction; recomputing deterministic verdicts…");
+    emit("scoring", "Loaded cached extraction; computing deterministic verdicts…");
     return runEngine(transcriptA, transcriptB, cached.outputs, {
       mode: "live",
-      replayNote: `Cached LLM extraction (${cached.providers.join(" + ")}); decision engine computed fresh.`,
+      replayNote: `Cached extraction (${cached.providers.join(" + ")}); verdicts and scores computed fresh.`,
       providers: cached.providers,
       llmCalls: 0,
       durationMs: Math.max(1, Date.now() - started),
@@ -190,44 +221,79 @@ export async function analyzeTranscripts(
     llmCalls++;
   };
 
+  // Round-trip 1: Parallel blind extraction (1 call per transcript in fast mode; 2 when a 2nd provider is configured)
   emit(
     "extracting",
-    `Extracting atomic claims blindly (${earlier.turns.length} + ${later.turns.length} turns) via ${primary.label}…`,
+    `Reading depositions blindly (${earlier.turns.length} + ${later.turns.length} turns) via ${primary.label}…`,
   );
-  const [extE, extL, checkE, checkL] = await Promise.all([
-    extractTranscript(primary, earlier, "primary", countCall),
-    extractTranscript(primary, later, "primary", countCall),
-    extractTranscript(secondary, earlier, "check", countCall).catch((e) => {
-      warnings.push(`Second extraction pass (earlier) failed: ${e instanceof Error ? e.message : String(e)}`);
-      return null;
-    }),
-    extractTranscript(secondary, later, "check", countCall).catch((e) => {
-      warnings.push(`Second extraction pass (later) failed: ${e instanceof Error ? e.message : String(e)}`);
-      return null;
-    }),
-  ]);
 
-  emit("verifying", "Verifying verbatim quotes, parsing time halos, and classifying hedges…");
+  let extE: Extraction;
+  let extL: Extraction;
+  let checkE: Extraction | null = null;
+  let checkL: Extraction | null = null;
+
+  if (runDualPass) {
+    [extE, extL, checkE, checkL] = await Promise.all([
+      extractTranscript(primary, earlier, "primary", countCall, signal),
+      extractTranscript(primary, later, "primary", countCall, signal),
+      extractTranscript(secondary, earlier, "check", countCall, signal).catch((e) => {
+        if (e instanceof DOMException && e.name === "AbortError") throw e;
+        warnings.push(`Second extraction pass (earlier) skipped: ${e instanceof Error ? e.message : String(e)}`);
+        return null;
+      }),
+      extractTranscript(secondary, later, "check", countCall, signal).catch((e) => {
+        if (e instanceof DOMException && e.name === "AbortError") throw e;
+        warnings.push(`Second extraction pass (later) skipped: ${e instanceof Error ? e.message : String(e)}`);
+        return null;
+      }),
+    ]);
+  } else {
+    [extE, extL] = await Promise.all([
+      extractTranscript(primary, earlier, "primary", countCall, signal),
+      extractTranscript(primary, later, "primary", countCall, signal),
+    ]);
+  }
+
+  emit("verifying", "Verifying verbatim quotes, pragmatic halos, and hedges…");
   const vE = verifyExtraction(earlier, extE, checkE, "E");
   const vL = verifyExtraction(later, extL, checkL, "L");
 
-  emit("aligning", "Running answer-blind QUD alignment and independent recall cross-check…");
-  const [alignment, smoke] = await Promise.all([
-    callStructured(primary, ALIGNMENT_SYSTEM, alignmentPrompt(vE.claims, vL.claims), AlignmentSchema).then((r) => {
-      llmCalls++;
-      return r;
-    }),
-    callStructured(secondary, SMOKE_SYSTEM, smokePrompt(earlier, later), SmokeSchema)
-      .then((r) => {
-        llmCalls++;
-        return r;
-      })
-      .catch((e) => {
-        warnings.push(`Smoke detector cross-check failed: ${e instanceof Error ? e.message : String(e)}`);
-        return null;
-      }),
-  ]);
+  // Round-trip 2: Answer-blind alignment (always 1 call; + optional smoke cross-check in parallel if dual-pass)
+  emit("aligning", "Running answer-blind question alignment…");
+  let alignment;
+  let smoke = null;
 
+  if (runDualPass) {
+    [alignment, smoke] = await Promise.all([
+      callStructured(primary, ALIGNMENT_SYSTEM, alignmentPrompt(vE.claims, vL.claims), AlignmentSchema, signal).then(
+        (r) => {
+          llmCalls++;
+          return r;
+        },
+      ),
+      callStructured(secondary, SMOKE_SYSTEM, smokePrompt(earlier, later), SmokeSchema, signal)
+        .then((r) => {
+          llmCalls++;
+          return r;
+        })
+        .catch((e) => {
+          if (e instanceof DOMException && e.name === "AbortError") throw e;
+          warnings.push(`Cross-check skipped: ${e instanceof Error ? e.message : String(e)}`);
+          return null;
+        }),
+    ]);
+  } else {
+    alignment = await callStructured(
+      primary,
+      ALIGNMENT_SYSTEM,
+      alignmentPrompt(vE.claims, vL.claims),
+      AlignmentSchema,
+      signal,
+    );
+    llmCalls++;
+  }
+
+  // Optional targeted recheck if smoke detector flagged an unaligned turn pair
   let recheck = null;
   if (smoke && smoke.flags.length) {
     const relatedTurns = new Set<string>();
@@ -248,8 +314,8 @@ export async function analyzeTranscripts(
       if (eClaim && lClaim) missingPairs.push({ e: eClaim, l: lClaim });
     }
     if (missingPairs.length) {
-      emit("rechecking", `Checking ${missingPairs.length} additional cross-check pair(s) answer-blind…`);
-      recheck = await callStructured(primary, ALIGNMENT_SYSTEM, recheckPrompt(missingPairs), RecheckSchema)
+      emit("rechecking", `Checking ${missingPairs.length} cross-check pair(s) answer-blind…`);
+      recheck = await callStructured(primary, ALIGNMENT_SYSTEM, recheckPrompt(missingPairs), RecheckSchema, signal)
         .then((r) => {
           llmCalls++;
           return r;
@@ -266,10 +332,10 @@ export async function analyzeTranscripts(
     recheck,
   };
 
-  const usedProviders = [...new Set([primary.label, secondary.label])];
+  const usedProviders = runDualPass ? [...new Set([primary.label, secondary.label])] : [primary.label];
   writeCache({ key, providers: usedProviders, llmCalls, outputs });
 
-  emit("scoring", "Computing deterministic verdicts, STN temporal check, and score ledgers…");
+  emit("scoring", "Computing deterministic verdicts, STN timeline check, and score ledgers…");
   return runEngine(transcriptA, transcriptB, outputs, {
     mode: "live",
     replayNote: null,

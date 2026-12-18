@@ -14,17 +14,20 @@ interface TranscriptPaneProps {
   transcript: ParsedTranscript;
   badgeLabel: string;
   highlight: HighlightTarget | null;
-  onClearHighlight?: () => void;
 }
 
 const TONE_CLASSES: Record<HighlightTarget["tone"], string> = {
-  direct: "bg-rose-200/80 text-rose-950 ring-1 ring-rose-400/70 rounded px-0.5",
-  inferential: "bg-amber-200/80 text-amber-950 ring-1 ring-amber-400/70 rounded px-0.5",
-  dismissed: "bg-slate-200 text-slate-900 ring-1 ring-slate-400/60 rounded px-0.5",
-  neutral: "bg-sky-100 text-sky-950 ring-1 ring-sky-300 rounded px-0.5",
+  direct: "bg-rose-100 text-rose-950 ring-1 ring-rose-300/90 rounded px-1 py-0.5 animate-highlight-pulse",
+  inferential: "bg-amber-100 text-amber-950 ring-1 ring-amber-300/90 rounded px-1 py-0.5 animate-highlight-pulse",
+  dismissed: "bg-slate-200 text-slate-900 ring-1 ring-slate-300 rounded px-1 py-0.5",
+  neutral: "bg-sky-100 text-sky-950 ring-1 ring-sky-300 rounded px-1 py-0.5",
 };
 
-function renderHighlightedAnswer(answer: string, span: { start: number; end: number } | null, tone: HighlightTarget["tone"]) {
+function renderHighlightedAnswer(
+  answer: string,
+  span: { start: number; end: number } | null,
+  tone: HighlightTarget["tone"],
+) {
   if (!span || span.start < 0 || span.end > answer.length || span.start >= span.end) {
     return <span>{answer}</span>;
   }
@@ -43,32 +46,25 @@ export function TranscriptPane({ transcript, badgeLabel, highlight }: Transcript
   useEffect(() => {
     if (highlight && highlight.side === transcript.side) {
       const el = turnRefs.current[highlight.turn];
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, [highlight, transcript.side]);
 
   return (
-    <div className="flex flex-col rounded-xl border border-[#e6e2da] bg-white shadow-xs overflow-hidden">
-      <div className="flex items-center justify-between border-b border-[#ece8e0] bg-[#fcfbf8] px-4 py-2.5">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-              {badgeLabel}
-            </span>
-            <h3 className="truncate text-sm font-semibold text-slate-900">{transcript.dateLabel}</h3>
-          </div>
-          {transcript.witness && (
-            <p className="mt-0.5 truncate text-xs text-slate-500">Witness: {transcript.witness}</p>
-          )}
+    <div className="flex flex-1 min-h-0 flex-col rounded-xl border border-[#e7e5df] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
+      <div className="flex shrink-0 items-center justify-between border-b border-[#efede7] bg-[#fbfaf8] px-5 py-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
+            {badgeLabel}
+          </span>
+          <h3 className="truncate text-sm font-semibold text-slate-900">{transcript.dateLabel}</h3>
         </div>
-        <span className="shrink-0 font-mono text-[11px] text-slate-500">
+        <span className="shrink-0 font-mono text-xs text-slate-500">
           {transcript.turns.length} Q&amp;A
         </span>
       </div>
 
-      <div className="max-h-[340px] divide-y divide-[#f0ede6] overflow-y-auto px-4 py-2">
+      <div className="clean-scroll flex-1 min-h-0 divide-y divide-[#f2f0ea] overflow-y-auto px-5 py-1.5">
         {transcript.turns.map((turn) => {
           const isTarget = highlight?.side === transcript.side && highlight.turn === turn.index;
           return (
@@ -77,26 +73,31 @@ export function TranscriptPane({ transcript, badgeLabel, highlight }: Transcript
               ref={(el) => {
                 turnRefs.current[turn.index] = el;
               }}
-              className={`py-2.5 transition-colors duration-200 ${
-                isTarget ? "bg-amber-50/50 -mx-2 px-2 rounded-lg" : ""
+              className={`py-3.5 transition-colors duration-300 ${
+                isTarget ? "bg-amber-50/45 -mx-5 px-5" : ""
               }`}
             >
-              <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
-                  {turn.citation ? `${turn.citation} · Q${turn.index}` : `Q${turn.index}`}
+              <div className="grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-2 items-baseline">
+                <span className="font-mono text-xs font-medium text-slate-400 select-none">
+                  {turn.citation ? turn.citation : `Q${turn.index}`}
                 </span>
-                <p className="text-xs font-medium leading-relaxed text-slate-600">{turn.question}</p>
-              </div>
-              {turn.objections && turn.objections.length > 0 && (
-                <div className="mt-1 pl-8 text-[10px] italic text-slate-400">
-                  [Colloquy stripped from answer span: {turn.objections.join(" / ")}]
-                </div>
-              )}
-              <div className="mt-1.5 flex items-start gap-2.5">
-                <span className="mt-0.5 shrink-0 rounded bg-slate-900/5 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-800">
+                <p className="text-[13.5px] font-medium leading-relaxed text-slate-500">
+                  {turn.question}
+                </p>
+
+                {turn.objections && turn.objections.length > 0 && (
+                  <>
+                    <span />
+                    <p className="text-xs italic text-slate-400">
+                      [Counsel colloquy omitted from witness answer span]
+                    </p>
+                  </>
+                )}
+
+                <span className="font-mono text-xs font-semibold text-slate-700 select-none">
                   A{turn.index}
                 </span>
-                <p className="text-[13px] leading-relaxed text-slate-900">
+                <p className="text-[15px] leading-7 text-slate-900">
                   {isTarget
                     ? renderHighlightedAnswer(turn.answer, highlight.span, highlight.tone)
                     : turn.answer}

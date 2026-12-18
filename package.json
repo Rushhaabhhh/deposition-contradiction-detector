@@ -13,8 +13,9 @@
     "serve": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
+    "benchmark": "tsx scripts/benchmark.ts",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test && npm run build"
+    "check": "npm run typecheck && npm test && npm run benchmark && npm run build"
   },
   "dependencies": {
     "lucide-react": "^0.556.0",

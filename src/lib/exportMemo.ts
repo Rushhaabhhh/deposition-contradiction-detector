@@ -1,7 +1,11 @@
-import { REAL_DOUBT, SMALL_DOUBT } from "./engine/config";
+import { REAL_DOUBT, SMALL_DOUBT } from "./engine";
 import type { AnalysisResult } from "./engine/types";
 
-export function buildImpeachmentMemo(res: AnalysisResult, overrides: string[] = []): string {
+export function buildImpeachmentMemo(
+  res: AnalysisResult,
+  overrides: string[] = [],
+  pinnedIds: string[] = [],
+): string {
   const witness = res.earlier.witness ?? res.later.witness ?? "Witness";
   const lines: string[] = [];
 
@@ -23,8 +27,15 @@ export function buildImpeachmentMemo(res: AnalysisResult, overrides: string[] = 
     lines.push("");
   }
 
-  res.issues.forEach((issue, idx) => {
-    lines.push(`### ${idx + 1}. ${issue.label} — ${issue.type} (Confidence: ${issue.score}/100 · ${issue.band})`);
+  const ordered = [...res.issues].sort((a, b) => {
+    const ap = pinnedIds.includes(a.id) ? 1 : 0;
+    const bp = pinnedIds.includes(b.id) ? 1 : 0;
+    return bp - ap;
+  });
+
+  ordered.forEach((issue, idx) => {
+    const pinTag = pinnedIds.includes(issue.id) ? " ★ PINNED" : "";
+    lines.push(`### ${idx + 1}. ${issue.label} — ${issue.type} (Confidence: ${issue.score}/100 · ${issue.band})${pinTag}`);
     lines.push("");
 
     for (const f of issue.findings) {
@@ -38,6 +49,9 @@ export function buildImpeachmentMemo(res: AnalysisResult, overrides: string[] = 
         lines.push(
           `- **Likely witness explanation (anchored in record):** ${f.reconciliation.gloss} (Anchor: "${f.reconciliation.anchor}")`,
         );
+      }
+      if (f.crossExamQuestion) {
+        lines.push(`- **Suggested cross-examination question:** *${f.crossExamQuestion}*`);
       }
       if (f.score) {
         const math = f.score.ledger.map((l) => `${l.factor}:${l.label} (×${l.multiplier})`).join(" · ");

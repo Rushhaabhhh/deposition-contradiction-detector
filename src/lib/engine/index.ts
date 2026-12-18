@@ -1,15 +1,12 @@
-import type { LlmOutputs } from "../schema";
-import { decide } from "./decide";
-import { orderTranscripts } from "./parse";
+import type { Alignment, LlmOutputs } from "../schema";
+import { decide } from "./judge";
+import { orderTranscripts } from "./text";
 import type { AnalysisMeta, AnalysisResult, Claim } from "./types";
 import { verifyExtraction } from "./verify";
 
-export const ENGINE_VERSION = "1.1.0";
+export const ENGINE_VERSION = "1.2.0";
 
-/**
- * Pure entry point: transcripts + LLM outputs -> full AnalysisResult.
- * Deterministic: identical inputs always produce identical outputs.
- */
+/** Pure entry point: transcripts + LLM outputs -> full AnalysisResult. */
 export function runEngine(
   transcriptA: string,
   transcriptB: string,
@@ -17,7 +14,6 @@ export function runEngine(
   meta: Omit<AnalysisMeta, "engineVersion">,
 ): AnalysisResult {
   const { earlier, later } = orderTranscripts(transcriptA, transcriptB);
-
   const vE = verifyExtraction(earlier, llm.extraction.earlier, llm.extractionCheck?.earlier ?? null, "E");
   const vL = verifyExtraction(later, llm.extraction.later, llm.extractionCheck?.later ?? null, "L");
 
@@ -46,22 +42,15 @@ export function runEngine(
     temporalCycles: out.temporalCycles,
     coverage: out.coverage,
     counts: out.counts,
-    meta: {
-      ...meta,
-      engineVersion: ENGINE_VERSION,
-    },
+    meta: { ...meta, engineVersion: ENGINE_VERSION },
   };
 }
 
-/**
- * Browser-safe instant deterministic recomputation after an attorney edits
- * a claim's polarity or a relation's kind/basis/direction in the UI.
- * Zero LLM calls; preserves original transcripts & meta.
- */
+/** Browser-safe instant deterministic recomputation after an attorney logic override. */
 export function recomputeResult(
   current: AnalysisResult,
   updatedClaims: Record<string, Claim>,
-  updatedAlignment: import("../schema").Alignment,
+  updatedAlignment: Alignment,
 ): AnalysisResult {
   const out = decide({
     earlier: current.earlier,
@@ -86,12 +75,7 @@ export function recomputeResult(
   };
 }
 
-export * from "./config";
-export * from "./hedges";
-export * from "./parse";
-export * from "./score";
-export * from "./stn";
-export * from "./time";
 export * from "./types";
+export * from "./text";
 export * from "./verify";
-export * from "./decide";
+export * from "./judge";

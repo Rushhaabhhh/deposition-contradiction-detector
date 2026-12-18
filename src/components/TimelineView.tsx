@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock } from "lucide-react";
-import { formatClock } from "@/lib/engine/time";
+import { formatClock } from "@/lib/engine";
 import type { AnalysisResult, Claim, Interval } from "@/lib/engine/types";
 import type { HighlightTarget } from "./TranscriptPane";
 

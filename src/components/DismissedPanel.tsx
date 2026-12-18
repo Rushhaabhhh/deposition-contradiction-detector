@@ -1,6 +1,5 @@
 "use client";
 
-import { FilterX } from "lucide-react";
 import type { AnalysisResult, ReasonCode } from "@/lib/engine/types";
 import type { HighlightTarget } from "./TranscriptPane";
 
@@ -23,20 +22,17 @@ export function DismissedPanel({ result, onHighlight }: DismissedPanelProps) {
 
   if (!dismissed.length) {
     return (
-      <div className="rounded-xl border border-[#e6e2da] bg-white p-8 text-center text-sm text-slate-500">
-        No false positives were dismissed in this analysis.
+      <div className="rounded-xl border border-[#e7e5df] bg-white p-10 text-center text-sm text-slate-400">
+        No false positives were filtered out in this case.
       </div>
     );
   }
 
   return (
-    <div className="space-y-3">
-      <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-xs text-slate-600 flex items-start gap-2.5">
-        <FilterX className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
-        <p>
-          These items are <span className="font-semibold text-slate-800">kept out of your primary findings</span> because deterministic checks proved both statements can be true (or answered unrelated questions). Nothing is silently hidden — inspect any item below to audit the proof.
-        </p>
-      </div>
+    <div className="space-y-3.5 animate-fade-up">
+      <p className="text-[13.5px] leading-relaxed text-slate-500 px-0.5">
+        Kept out of your main findings because deterministic checks proved both statements can be true or answered different questions. Click any item to inspect it in the transcripts.
+      </p>
 
       {dismissed.map((d) => {
         const cE = claims[d.earlier];
@@ -54,34 +50,25 @@ export function DismissedPanel({ result, onHighlight }: DismissedPanelProps) {
             }}
             role="button"
             tabIndex={0}
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-slate-400 transition-colors cursor-pointer"
+            className="rounded-xl border border-[#e7e5df] bg-white p-5 transition-all duration-150 hover:border-slate-300 cursor-pointer"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-slate-700 ring-1 ring-slate-300/70">
-                  {d.reason ?? "FALSE_POSITIVE"}
-                </span>
-                <span className="text-xs font-semibold text-slate-700">
-                  {d.reason ? REASON_LABEL[d.reason] : "False positive"}
-                </span>
-              </div>
-              {d.crossCheck && (
-                <span className="text-[11px] text-slate-400">
-                  Caught by cross-check &amp; refuted
-                </span>
-              )}
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                {d.reason ? REASON_LABEL[d.reason] : "False positive"}
+              </span>
+              <span className="font-mono text-xs text-slate-400">{d.reason}</span>
             </div>
 
             {cE && cL && (
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 mb-2.5 text-xs">
-                <div className="rounded-lg bg-[#faf9f6] border border-[#ece8e0] p-2.5">
-                  <span className="font-mono text-[10px] font-semibold text-slate-500 block mb-0.5">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 mb-3 text-sm">
+                <div className="rounded-lg bg-[#fbfaf8] border border-[#efede7] px-3.5 py-2.5">
+                  <span className="font-mono text-xs text-slate-400 block mb-1">
                     {earlier.shortLabel} · Q{cE.turn}
                   </span>
                   <span className="text-slate-800">“{cE.quote}”</span>
                 </div>
-                <div className="rounded-lg bg-[#faf9f6] border border-[#ece8e0] p-2.5">
-                  <span className="font-mono text-[10px] font-semibold text-slate-500 block mb-0.5">
+                <div className="rounded-lg bg-[#fbfaf8] border border-[#efede7] px-3.5 py-2.5">
+                  <span className="font-mono text-xs text-slate-400 block mb-1">
                     {later.shortLabel} · Q{cL.turn}
                   </span>
                   <span className="text-slate-800">“{cL.quote}”</span>
@@ -89,7 +76,7 @@ export function DismissedPanel({ result, onHighlight }: DismissedPanelProps) {
               </div>
             )}
 
-            <p className="text-xs leading-relaxed text-slate-600">{d.explanation}</p>
+            <p className="text-[13.5px] leading-relaxed text-slate-600">{d.explanation}</p>
           </div>
         );
       })}

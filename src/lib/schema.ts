@@ -108,6 +108,32 @@ export type Alignment = z.infer<typeof AlignmentSchema>;
 export type Smoke = z.infer<typeof SmokeSchema>;
 export type Recheck = z.infer<typeof RecheckSchema>;
 
+/**
+ * Hard-Rule Score Firewall: recursively strips any numeric score/confidence/severity/
+ * probability/weight keys an LLM might hallucinate BEFORE Zod validation.
+ */
+const FORBIDDEN_SCORE_KEY_RE =
+  /confidence|score|prob|certainty|severity|rating|weight|likelihood/i;
+
+export function stripForbiddenScoreKeys(value: unknown, stripped: string[] = [], prefix = ""): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item, idx) => stripForbiddenScoreKeys(item, stripped, `${prefix}[${idx}]`));
+  }
+  if (value !== null && typeof value === "object") {
+    const clean: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (FORBIDDEN_SCORE_KEY_RE.test(key)) {
+        stripped.push(path);
+        continue;
+      }
+      clean[key] = stripForbiddenScoreKeys(val, stripped, path);
+    }
+    return clean;
+  }
+  return value;
+}
+
 /** Everything the LLM produced for one analysis. The engine is a pure function of this + transcripts. */
 export interface LlmOutputs {
   extraction: { earlier: Extraction; later: Extraction };

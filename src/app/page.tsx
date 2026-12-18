@@ -1,6 +1,6 @@
 import { Workbench } from "@/components/Workbench";
+import { SAMPLE_CASES } from "@/data/samples";
 import { runEngine } from "@/lib/engine";
-import { SAMPLE_CASES } from "@/lib/fixtures";
 import { sha256Short } from "@/lib/llm/cache";
 import { PROMPT_VERSION } from "@/lib/llm/prompts";
 import { getConfiguredProviders } from "@/lib/llm/providers";

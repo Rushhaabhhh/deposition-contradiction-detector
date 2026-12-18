@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SAMPLE_CASES } from "@/lib/fixtures";
+import { SAMPLE_CASES } from "@/data/samples";
 import { getConfiguredProviders } from "@/lib/llm/providers";
 
 export async function GET() {

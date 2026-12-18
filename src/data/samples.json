@@ -1,0 +1,3736 @@
+[
+  {
+    "id": "webb",
+    "title": "Marcus Webb - Warehouse Alibi (Benchmark)",
+    "subtitle": "March 2023 vs. September 2023 · Assignment benchmark (4 issues, 4 dismissed)",
+    "earlier": "Deposition of Marcus Webb - March 14, 2023\n\nQ: Where were you on the evening of November 3rd?\nA: I was at home all evening. I ordered pizza around 7pm and watched TV.\n\nQ: Did you speak to anyone that night?\nA: No, I was alone. My wife was visiting her sister in Portland.\n\nQ: What time did you go to sleep?\nA: Around 10, maybe 10:30. I had work the next morning.\n\nQ: Have you ever been to the Hargrove Street warehouse?\nA: No, never. I don't even know where that is.\n\nQ: Do you own a grey Honda Civic?\nA: I did at the time, yes. I sold it in January.\n\nQ: Had you met Daniel Cho before November 3rd?\nA: No. I'd never heard of him before this whole thing started.",
+    "later": "Deposition of Marcus Webb - September 9, 2023\n\nQ: Walk me through the evening of November 3rd again.\nA: I was home. I think I went out briefly to get some groceries, maybe around 7:30, but came right back.\n\nQ: You mentioned last time you ordered pizza. Now you're saying groceries?\nA: I might have done both. I don't remember exactly, it was almost a year ago.\n\nQ: Did anyone see you that evening?\nA: My neighbor, Tom, might have seen me. We waved or something in the parking lot.\n\nQ: What time did you go to sleep?\nA: It was late. Midnight maybe. I had trouble sleeping.\n\nQ: Had you ever visited the Hargrove Street area?\nA: I mean, I've driven through that part of town. I didn't say I'd never been in that general area.\n\nQ: And Daniel Cho - did you know him?\nA: I knew of him. We had mutual friends. I don't think I'd met him face to face.",
+    "recordedWith": "Reference replay (verified QUD extraction)",
+    "outputs": {
+      "extraction": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I was at home all evening.",
+              "proposition": "The witness stayed at home for the entire evening of November 3rd.",
+              "qud": "Was the witness at home for the entire evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": "all evening",
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 1,
+              "quote": "I ordered pizza around 7pm",
+              "proposition": "The witness ordered pizza around 7pm on November 3rd.",
+              "qud": "Did the witness order pizza on the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": "around 7pm",
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 2,
+              "quote": "No, I was alone.",
+              "proposition": "The witness was alone on the evening of November 3rd.",
+              "qud": "Was the witness alone on the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": "night",
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "alone at home because his wife was out of town (not excluding passing a neighbor outside)",
+                  "anchor": "My wife was visiting her sister in Portland"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 3,
+              "quote": "Around 10, maybe 10:30.",
+              "proposition": "The witness went to sleep around 10 or 10:30 pm on November 3rd.",
+              "qud": "What time did the witness go to sleep on November 3rd?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 10, maybe 10:30",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 4,
+              "quote": "No, never.",
+              "proposition": "The witness has never been to the Hargrove Street warehouse.",
+              "qud": "Has the witness ever been to the Hargrove Street warehouse?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 4,
+              "quote": "I don't even know where that is.",
+              "proposition": "The witness does not know where the Hargrove Street warehouse is located.",
+              "qud": "Does the witness know where the Hargrove Street warehouse is located?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "referent",
+                  "detail": "“that” could refer specifically to the warehouse building or to Hargrove Street generally."
+                }
+              ]
+            },
+            {
+              "id": "c7",
+              "turn": 5,
+              "quote": "I did at the time, yes. I sold it in January.",
+              "proposition": "The witness owned a grey Honda Civic in November and sold it in January.",
+              "qud": "Did the witness own a grey Honda Civic on November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c8",
+              "turn": 6,
+              "quote": "No.",
+              "proposition": "The witness had not met Daniel Cho before November 3rd.",
+              "qud": "Had the witness met Daniel Cho in person before November 3rd?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c9",
+              "turn": 6,
+              "quote": "I'd never heard of him before this whole thing started.",
+              "proposition": "The witness had never heard of Daniel Cho before these events.",
+              "qud": "Had the witness ever heard of Daniel Cho before November 3rd?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I think I went out briefly to get some groceries, maybe around 7:30, but came right back.",
+              "proposition": "The witness went out briefly to get groceries around 7:30 pm on November 3rd.",
+              "qud": "Did the witness leave home during the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": "around 7:30",
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I might have done both.",
+              "proposition": "The witness may have both ordered pizza and bought groceries on November 3rd.",
+              "qud": "Did the witness buy groceries on the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 2,
+              "quote": "I don't remember exactly, it was almost a year ago.",
+              "proposition": "The witness does not remember the exact food details from November 3rd.",
+              "qud": "Does the witness remember whether he ordered pizza or got groceries?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 3,
+              "quote": "We waved or something in the parking lot.",
+              "proposition": "The witness waved at his neighbor Tom in the parking lot that evening.",
+              "qud": "Did the witness exchange a wave with a neighbor in the parking lot that evening?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": "evening",
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "“that evening” carries over November 3rd from Turn 1."
+                }
+              ]
+            },
+            {
+              "id": "c5",
+              "turn": 4,
+              "quote": "Midnight maybe.",
+              "proposition": "The witness went to sleep around midnight on November 3rd.",
+              "qud": "What time did the witness go to sleep on November 3rd?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Midnight maybe",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "went to bed around 10–10:30 but did not fall asleep until midnight",
+                  "anchor": "I had trouble sleeping"
+                }
+              ],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "Date carried over from earlier question in the September deposition."
+                }
+              ]
+            },
+            {
+              "id": "c6",
+              "turn": 5,
+              "quote": "I've driven through that part of town.",
+              "proposition": "The witness has driven through the general Hargrove Street area.",
+              "qud": "Has the witness ever driven through the Hargrove Street area?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "Does not specify whether he drove through that area before or after March 2023."
+                }
+              ]
+            },
+            {
+              "id": "c7",
+              "turn": 6,
+              "quote": "I knew of him. We had mutual friends.",
+              "proposition": "The witness knew of Daniel Cho through mutual friends.",
+              "qud": "Did the witness know of Daniel Cho?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "September question did not restate “before November 3rd.”"
+                }
+              ]
+            },
+            {
+              "id": "c8",
+              "turn": 6,
+              "quote": "I don't think I'd met him face to face.",
+              "proposition": "The witness does not think he had met Daniel Cho face to face.",
+              "qud": "Had the witness met Daniel Cho in person?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "extractionCheck": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I was at home all evening.",
+              "proposition": "The witness stayed at home for the entire evening of November 3rd.",
+              "qud": "Was the witness at home for the entire evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": "all evening",
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 1,
+              "quote": "I ordered pizza around 7pm",
+              "proposition": "The witness ordered pizza around 7pm on November 3rd.",
+              "qud": "Did the witness order pizza on the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": "around 7pm",
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 2,
+              "quote": "No, I was alone.",
+              "proposition": "The witness was alone on the evening of November 3rd.",
+              "qud": "Was the witness alone on the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": "night",
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "alone at home because his wife was out of town (not excluding passing a neighbor outside)",
+                  "anchor": "My wife was visiting her sister in Portland"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 3,
+              "quote": "Around 10, maybe 10:30.",
+              "proposition": "The witness went to sleep around 10 or 10:30 pm on November 3rd.",
+              "qud": "What time did the witness go to sleep on November 3rd?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 10, maybe 10:30",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 4,
+              "quote": "No, never.",
+              "proposition": "The witness has never been to the Hargrove Street warehouse.",
+              "qud": "Has the witness ever been to the Hargrove Street warehouse?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 4,
+              "quote": "I don't even know where that is.",
+              "proposition": "The witness does not know where the Hargrove Street warehouse is located.",
+              "qud": "Does the witness know where the Hargrove Street warehouse is located?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "referent",
+                  "detail": "“that” could refer specifically to the warehouse building or to Hargrove Street generally."
+                }
+              ]
+            },
+            {
+              "id": "c7",
+              "turn": 5,
+              "quote": "I did at the time, yes. I sold it in January.",
+              "proposition": "The witness owned a grey Honda Civic in November and sold it in January.",
+              "qud": "Did the witness own a grey Honda Civic on November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c8",
+              "turn": 6,
+              "quote": "No.",
+              "proposition": "The witness had not met Daniel Cho before November 3rd.",
+              "qud": "Had the witness met Daniel Cho in person before November 3rd?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c9",
+              "turn": 6,
+              "quote": "I'd never heard of him before this whole thing started.",
+              "proposition": "The witness had never heard of Daniel Cho before these events.",
+              "qud": "Had the witness ever heard of Daniel Cho before November 3rd?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I think I went out briefly to get some groceries, maybe around 7:30, but came right back.",
+              "proposition": "The witness went out briefly to get groceries around 7:30 pm on November 3rd.",
+              "qud": "Did the witness leave home during the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": "around 7:30",
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I might have done both.",
+              "proposition": "The witness may have both ordered pizza and bought groceries on November 3rd.",
+              "qud": "Did the witness buy groceries on the evening of November 3rd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 2,
+              "quote": "I don't remember exactly, it was almost a year ago.",
+              "proposition": "The witness does not remember the exact food details from November 3rd.",
+              "qud": "Does the witness remember whether he ordered pizza or got groceries?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 3,
+              "quote": "We waved or something in the parking lot.",
+              "proposition": "The witness waved at his neighbor Tom in the parking lot that evening.",
+              "qud": "Did the witness exchange a wave with a neighbor in the parking lot that evening?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": "evening",
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "“that evening” carries over November 3rd from Turn 1."
+                }
+              ]
+            },
+            {
+              "id": "c5",
+              "turn": 4,
+              "quote": "Midnight maybe.",
+              "proposition": "The witness went to sleep around midnight on November 3rd.",
+              "qud": "What time did the witness go to sleep on November 3rd?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Midnight maybe",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "went to bed around 10–10:30 but did not fall asleep until midnight",
+                  "anchor": "I had trouble sleeping"
+                }
+              ],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "Date carried over from earlier question in the September deposition."
+                }
+              ]
+            },
+            {
+              "id": "c6",
+              "turn": 5,
+              "quote": "I've driven through that part of town.",
+              "proposition": "The witness has driven through the general Hargrove Street area.",
+              "qud": "Has the witness ever driven through the Hargrove Street area?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "Does not specify whether he drove through that area before or after March 2023."
+                }
+              ]
+            },
+            {
+              "id": "c7",
+              "turn": 6,
+              "quote": "I knew of him. We had mutual friends.",
+              "proposition": "The witness knew of Daniel Cho through mutual friends.",
+              "qud": "Did the witness know of Daniel Cho?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": [
+                {
+                  "kind": "time_frame",
+                  "detail": "September question did not restate “before November 3rd.”"
+                }
+              ]
+            },
+            {
+              "id": "c8",
+              "turn": 6,
+              "quote": "I don't think I'd met him face to face.",
+              "proposition": "The witness does not think he had met Daniel Cho face to face.",
+              "qud": "Had the witness met Daniel Cho in person?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "alignment": {
+        "clusters": [
+          {
+            "label": "Evening of November 3rd (whereabouts)",
+            "members": [
+              "E1",
+              "E2",
+              "E3",
+              "L1",
+              "L2",
+              "L3",
+              "L4"
+            ]
+          },
+          {
+            "label": "Sleep time on November 3rd",
+            "members": [
+              "E4",
+              "L5"
+            ]
+          },
+          {
+            "label": "Hargrove Street warehouse & area",
+            "members": [
+              "E5",
+              "E6",
+              "L6"
+            ]
+          },
+          {
+            "label": "Grey Honda Civic ownership",
+            "members": [
+              "E7"
+            ]
+          },
+          {
+            "label": "Acquaintance with Daniel Cho",
+            "members": [
+              "E8",
+              "E9",
+              "L7",
+              "L8"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "E1",
+            "to": "L1",
+            "kind": "NEGATION",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Staying at home for the entire evening directly excludes leaving home during that evening.",
+            "underReadings": []
+          },
+          {
+            "from": "E2",
+            "to": "L2",
+            "kind": "INDEPENDENT",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Ordering pizza and picking up groceries can both happen on the same evening.",
+            "underReadings": []
+          },
+          {
+            "from": "E3",
+            "to": "L4",
+            "kind": "EXCLUDES",
+            "basis": "world",
+            "strength": "default",
+            "gloss": "Being alone all evening normally excludes exchanging waves with a neighbor in the parking lot.",
+            "underReadings": [
+              {
+                "reading": "E3.r1",
+                "kind": "INDEPENDENT",
+                "gloss": "Being alone inside the house while one's wife is away is compatible with briefly waving to a neighbor outside."
+              }
+            ]
+          },
+          {
+            "from": "E4",
+            "to": "L5",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both depositions ask what time the witness went to sleep on November 3rd.",
+            "underReadings": [
+              {
+                "reading": "L5.r1",
+                "kind": "ORDER",
+                "gloss": "Getting into bed (10–10:30) precedes falling asleep (midnight)."
+              }
+            ]
+          },
+          {
+            "from": "E5",
+            "to": "L6",
+            "kind": "ENTAILS",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Visiting the Hargrove Street warehouse entails having been in that general area, but not vice versa.",
+            "underReadings": []
+          },
+          {
+            "from": "L6",
+            "to": "E6",
+            "kind": "ENTAILS",
+            "basis": "world",
+            "strength": "default",
+            "gloss": "Driving through a part of town usually gives someone awareness of where its streets or notable sites are.",
+            "underReadings": []
+          },
+          {
+            "from": "L7",
+            "to": "E9",
+            "kind": "ENTAILS",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Knowing of someone entails having heard of them.",
+            "underReadings": []
+          },
+          {
+            "from": "E8",
+            "to": "L8",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both questions ask whether the witness had met Daniel Cho in person.",
+            "underReadings": []
+          }
+        ]
+      },
+      "smoke": {
+        "flags": [
+          {
+            "earlierTurn": 1,
+            "laterTurn": 1,
+            "summary": "Home all evening vs. went out for groceries around 7:30"
+          },
+          {
+            "earlierTurn": 2,
+            "laterTurn": 3,
+            "summary": "Alone all night vs. neighbor Tom saw him in the parking lot"
+          },
+          {
+            "earlierTurn": 3,
+            "laterTurn": 4,
+            "summary": "Sleep around 10–10:30 vs. midnight"
+          },
+          {
+            "earlierTurn": 4,
+            "laterTurn": 5,
+            "summary": "Never been to / don't know Hargrove warehouse vs. driven through area"
+          },
+          {
+            "earlierTurn": 6,
+            "laterTurn": 6,
+            "summary": "Never heard of Daniel Cho vs. knew of him / not met face to face"
+          },
+          {
+            "earlierTurn": 1,
+            "laterTurn": 2,
+            "summary": "Ordered pizza vs. might have done both pizza and groceries"
+          },
+          {
+            "earlierTurn": 5,
+            "laterTurn": 5,
+            "summary": "Owned grey Honda Civic vs. driven through that part of town"
+          }
+        ]
+      },
+      "recheck": null
+    }
+  },
+  {
+    "id": "torres",
+    "title": "Elena Torres - Oak Ave Collision (Tolerance Demo)",
+    "subtitle": "April 2024 vs. October 2024 · Demonstrates 'around 8' vs '8:05' & speed tolerance",
+    "earlier": "Deposition of Elena Torres - April 12, 2024\n\nQ: What time did you leave the office on February 18th?\nA: Around 8 pm. I remember checking the lobby clock as I walked out.\n\nQ: How fast were you driving approaching the Oak Avenue intersection?\nA: About 30 miles per hour. Traffic was light.\n\nQ: What color was the traffic signal when you entered the intersection?\nA: It was green. Definitely green.\n\nQ: Were you using your phone at the time of the collision?\nA: No, both of my hands were on the steering wheel the entire time.",
+    "later": "Deposition of Elena Torres - October 4, 2024\n\nQ: What time did you leave work on February 18th?\nA: 8:05 pm, according to my badge swipe.\n\nQ: What was your approximate speed approaching Oak Avenue?\nA: Probably 32 miles per hour.\n\nQ: Looking back at the signal at Oak Avenue, what color was it when you entered?\nA: I think it had already turned red right before I crossed the line.\n\nQ: What were you doing in the seconds right before impact?\nA: I was typing a quick reply to my manager on my phone.",
+    "recordedWith": "Reference replay (verified QUD extraction)",
+    "outputs": {
+      "extraction": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Around 8 pm.",
+              "proposition": "The witness left the office around 8 pm on February 18th.",
+              "qud": "What time did the witness leave work on February 18th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 8 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "About 30 miles per hour.",
+              "proposition": "The witness was driving about 30 mph approaching Oak Avenue.",
+              "qud": "How fast was the witness driving approaching Oak Avenue?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 30",
+              "unit": "mph",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "It was green. Definitely green.",
+              "proposition": "The traffic signal was green when the witness entered the intersection.",
+              "qud": "Was the traffic signal green when the witness entered the Oak Avenue intersection?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "both of my hands were on the steering wheel the entire time.",
+              "proposition": "Both of the witness's hands were on the steering wheel throughout the approach.",
+              "qud": "Were both of the witness's hands on the steering wheel right before impact?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "8:05 pm, according to my badge swipe.",
+              "proposition": "The witness left work at 8:05 pm on February 18th.",
+              "qud": "What time did the witness leave work on February 18th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "8:05 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Probably 32 miles per hour.",
+              "proposition": "The witness was driving approximately 32 mph approaching Oak Avenue.",
+              "qud": "How fast was the witness driving approaching Oak Avenue?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "32",
+              "unit": "mph",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I think it had already turned red right before I crossed the line.",
+              "proposition": "The traffic signal was red when the witness entered the intersection.",
+              "qud": "Was the traffic signal red when the witness entered the Oak Avenue intersection?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "I was typing a quick reply to my manager on my phone.",
+              "proposition": "The witness was typing a message on her phone right before impact.",
+              "qud": "Was the witness typing a message on her phone right before impact?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "extractionCheck": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Around 8 pm.",
+              "proposition": "The witness left the office around 8 pm on February 18th.",
+              "qud": "What time did the witness leave work on February 18th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 8 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "About 30 miles per hour.",
+              "proposition": "The witness was driving about 30 mph approaching Oak Avenue.",
+              "qud": "How fast was the witness driving approaching Oak Avenue?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 30",
+              "unit": "mph",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "It was green. Definitely green.",
+              "proposition": "The traffic signal was green when the witness entered the intersection.",
+              "qud": "Was the traffic signal green when the witness entered the Oak Avenue intersection?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "both of my hands were on the steering wheel the entire time.",
+              "proposition": "Both of the witness's hands were on the steering wheel throughout the approach.",
+              "qud": "Were both of the witness's hands on the steering wheel right before impact?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "8:05 pm, according to my badge swipe.",
+              "proposition": "The witness left work at 8:05 pm on February 18th.",
+              "qud": "What time did the witness leave work on February 18th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "8:05 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Probably 32 miles per hour.",
+              "proposition": "The witness was driving approximately 32 mph approaching Oak Avenue.",
+              "qud": "How fast was the witness driving approaching Oak Avenue?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "32",
+              "unit": "mph",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I think it had already turned red right before I crossed the line.",
+              "proposition": "The traffic signal was red when the witness entered the intersection.",
+              "qud": "Was the traffic signal red when the witness entered the Oak Avenue intersection?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "I was typing a quick reply to my manager on my phone.",
+              "proposition": "The witness was typing a message on her phone right before impact.",
+              "qud": "Was the witness typing a message on her phone right before impact?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "alignment": {
+        "clusters": [
+          {
+            "label": "Departure time from office",
+            "members": [
+              "E1",
+              "L1"
+            ]
+          },
+          {
+            "label": "Vehicle speed approaching Oak Ave",
+            "members": [
+              "E2",
+              "L2"
+            ]
+          },
+          {
+            "label": "Traffic signal color at intersection",
+            "members": [
+              "E3",
+              "L3"
+            ]
+          },
+          {
+            "label": "Phone use & hands on wheel",
+            "members": [
+              "E4",
+              "L4"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "E1",
+            "to": "L1",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both depositions ask what time the witness left work on February 18th.",
+            "underReadings": []
+          },
+          {
+            "from": "E2",
+            "to": "L2",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both depositions ask the vehicle's speed approaching Oak Avenue.",
+            "underReadings": []
+          },
+          {
+            "from": "E3",
+            "to": "L3",
+            "kind": "EXCLUDES",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "A traffic signal cannot be simultaneously green and red for the same lane.",
+            "underReadings": []
+          },
+          {
+            "from": "E4",
+            "to": "L4",
+            "kind": "EXCLUDES",
+            "basis": "world",
+            "strength": "strict",
+            "gloss": "Typing a message on a phone requires taking at least one hand off the steering wheel.",
+            "underReadings": []
+          }
+        ]
+      },
+      "smoke": {
+        "flags": [
+          {
+            "earlierTurn": 1,
+            "laterTurn": 1,
+            "summary": "Left around 8 pm vs. 8:05 pm"
+          },
+          {
+            "earlierTurn": 2,
+            "laterTurn": 2,
+            "summary": "About 30 mph vs. 32 mph"
+          },
+          {
+            "earlierTurn": 3,
+            "laterTurn": 3,
+            "summary": "Traffic light was green vs. already turned red"
+          },
+          {
+            "earlierTurn": 4,
+            "laterTurn": 4,
+            "summary": "Both hands on wheel vs. typing a reply on phone"
+          }
+        ]
+      },
+      "recheck": null
+    }
+  },
+  {
+    "id": "thorne-medmal",
+    "title": "Dr. Aris Thorne - Surgical Charting (Med-Mal)",
+    "subtitle": "Jan 2024 vs. Aug 2024 · Court-reporter citations, objections, radiology alert & count tolerance",
+    "recordedWith": "Reference replay (verified QUD extraction)",
+    "earlier": "Deposition of Dr. Aris Thorne - January 18, 2024\nPage 12\n10  Q: Doctor, how long did the closing phase of the abdominal procedure take?\n11  A: About 20 minutes from final irrigation to skin closure.\n12  Q: Did you receive any radiology alert regarding a retained sponge before discharging the patient?\n13  MR. VANCE: Objection, assumes facts not in evidence.\n14  A: No, never. I did not see any radiology alert before discharge.\n15  Q: Were you present in Operating Room 4 during the final instrument count?\n16  A: Yes, I remained in Operating Room 4 until the final count was announced clear.\n17  Q: Who was the circulating nurse responsible for the sponge log?\n18  A: Nurse Brenda Cole signed the whiteboard count.\n19  Q: What time did you dictate the operative report?\n20  A: Around 2:00 pm, right after scrubbing out.\n21  Q: Did the patient's chart note any postoperative fever on day one?\n22  A: No, her temperature was normal on day one.\n23  Q: Had you worked with Dr. Lin before this surgery?\n24  A: Yes, we had assisted on several cases together.\nPage 13\n01  Q: Did you review the discharge imaging yourself?\n02  A: Yes, I reviewed the discharge x-ray personally.",
+    "later": "Deposition of Dr. Aris Thorne - August 22, 2024\nPage 44\n10  Q: How long would you estimate the closing phase lasted?\n11  A: Roughly 22 minutes, give or take.\n12  Q: Let me show you Exhibit 9, the STAT radiology flag timestamped 11:14 am. Did you see it before discharge?\n13  A: I think I glanced at the radiology alert on the portal before signing the discharge, yes.\n14  Q: Were you on the surgical floor during the final count?\n15  A: I was in the surgical suite hallway taking a page, so I was on the surgical floor.\n16  Q: Who logged the final sponge count on the whiteboard?\n17  A: I don't remember which nurse signed the board, it was months ago.\n18  Q: What time did you complete the operative report?\n19  A: Around 4:30 pm. I had a backlog of afternoon dictations to finish.\n20  Q: Was the patient afebrile on postoperative day one?\n21  A: Yes, no fever was recorded on day one.\n22  Q: Did you personally inspect the discharge x-ray?\n23  A: I relied on the resident's verbal summary rather than pulling up the film myself.\n24  Q: Did you discuss the patient's pain medication with the pharmacy?\n25  A: Yes, I adjusted the morphine drip.",
+    "outputs": {
+      "extraction": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "About 20 minutes",
+              "proposition": "Closing phase took about 20 minutes.",
+              "qud": "How long did the closing phase take?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 20",
+              "unit": "minutes",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I did not see any radiology alert before discharge.",
+              "proposition": "Doctor did not see any radiology alert before discharge.",
+              "qud": "Did the witness see a radiology alert before discharging the patient?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "Yes, I remained in Operating Room 4 until the final count was announced clear.",
+              "proposition": "Doctor remained in OR 4 during final count.",
+              "qud": "Was the witness inside Operating Room 4 during the final instrument count?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Nurse Brenda Cole signed the whiteboard count.",
+              "proposition": "Nurse Brenda Cole signed the sponge log.",
+              "qud": "Did Nurse Brenda Cole sign the sponge log?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Around 2:00 pm",
+              "proposition": "Doctor dictated operative report around 2:00 pm.",
+              "qud": "What time did the witness dictate or complete the operative report?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 2:00 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "No, her temperature was normal on day one.",
+              "proposition": "No fever on postoperative day one.",
+              "qud": "Did the patient have a fever on postoperative day one?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c7",
+              "turn": 7,
+              "quote": "Yes, we had assisted on several cases together.",
+              "proposition": "Had worked with Dr. Lin before.",
+              "qud": "Had the witness worked with Dr. Lin before this surgery?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c8",
+              "turn": 8,
+              "quote": "Yes, I reviewed the discharge x-ray personally.",
+              "proposition": "Doctor reviewed discharge x-ray personally.",
+              "qud": "Did the witness personally review the discharge x-ray?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Roughly 22 minutes",
+              "proposition": "Closing phase took roughly 22 minutes.",
+              "qud": "How long did the closing phase take?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "22",
+              "unit": "minutes",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I think I glanced at the radiology alert on the portal before signing the discharge, yes.",
+              "proposition": "Doctor glanced at radiology alert before discharge.",
+              "qud": "Did the witness see a radiology alert before discharging the patient?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I was in the surgical suite hallway taking a page",
+              "proposition": "Doctor was in the hallway during the final count.",
+              "qud": "Was the witness in the hallway outside Operating Room 4 during the final count?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "I don't remember which nurse signed the board",
+              "proposition": "Doctor does not remember which nurse signed.",
+              "qud": "Does the witness remember which nurse signed the sponge log?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Around 4:30 pm.",
+              "proposition": "Doctor completed operative report around 4:30 pm.",
+              "qud": "What time did the witness dictate or complete the operative report?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 4:30 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "started dictating at 2:00 pm but finalized the backlog at 4:30 pm",
+                  "anchor": "I had a backlog of afternoon dictations to finish"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "Yes, no fever was recorded on day one.",
+              "proposition": "No fever recorded on day one.",
+              "qud": "Did the patient have a fever on postoperative day one?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c7",
+              "turn": 7,
+              "quote": "I relied on the resident's verbal summary rather than pulling up the film myself.",
+              "proposition": "Doctor did not pull up the x-ray film himself.",
+              "qud": "Did the witness personally review the discharge x-ray?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c8",
+              "turn": 8,
+              "quote": "Yes, I adjusted the morphine drip.",
+              "proposition": "Adjusted morphine drip.",
+              "qud": "Did the witness adjust the patient's morphine drip?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "extractionCheck": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "About 20 minutes",
+              "proposition": "Closing phase took about 20 minutes.",
+              "qud": "How long did the closing phase take?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 20",
+              "unit": "minutes",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I did not see any radiology alert before discharge.",
+              "proposition": "Doctor did not see any radiology alert before discharge.",
+              "qud": "Did the witness see a radiology alert before discharging the patient?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "Yes, I remained in Operating Room 4 until the final count was announced clear.",
+              "proposition": "Doctor remained in OR 4 during final count.",
+              "qud": "Was the witness inside Operating Room 4 during the final instrument count?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Nurse Brenda Cole signed the whiteboard count.",
+              "proposition": "Nurse Brenda Cole signed the sponge log.",
+              "qud": "Did Nurse Brenda Cole sign the sponge log?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Around 2:00 pm",
+              "proposition": "Doctor dictated operative report around 2:00 pm.",
+              "qud": "What time did the witness dictate or complete the operative report?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 2:00 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "No, her temperature was normal on day one.",
+              "proposition": "No fever on postoperative day one.",
+              "qud": "Did the patient have a fever on postoperative day one?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c7",
+              "turn": 7,
+              "quote": "Yes, we had assisted on several cases together.",
+              "proposition": "Had worked with Dr. Lin before.",
+              "qud": "Had the witness worked with Dr. Lin before this surgery?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c8",
+              "turn": 8,
+              "quote": "Yes, I reviewed the discharge x-ray personally.",
+              "proposition": "Doctor reviewed discharge x-ray personally.",
+              "qud": "Did the witness personally review the discharge x-ray?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Roughly 22 minutes",
+              "proposition": "Closing phase took roughly 22 minutes.",
+              "qud": "How long did the closing phase take?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "22",
+              "unit": "minutes",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I think I glanced at the radiology alert on the portal before signing the discharge, yes.",
+              "proposition": "Doctor glanced at radiology alert before discharge.",
+              "qud": "Did the witness see a radiology alert before discharging the patient?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I was in the surgical suite hallway taking a page",
+              "proposition": "Doctor was in the hallway during the final count.",
+              "qud": "Was the witness in the hallway outside Operating Room 4 during the final count?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "I don't remember which nurse signed the board",
+              "proposition": "Doctor does not remember which nurse signed.",
+              "qud": "Does the witness remember which nurse signed the sponge log?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Around 4:30 pm.",
+              "proposition": "Doctor completed operative report around 4:30 pm.",
+              "qud": "What time did the witness dictate or complete the operative report?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 4:30 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "started dictating at 2:00 pm but finalized the backlog at 4:30 pm",
+                  "anchor": "I had a backlog of afternoon dictations to finish"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "Yes, no fever was recorded on day one.",
+              "proposition": "No fever recorded on day one.",
+              "qud": "Did the patient have a fever on postoperative day one?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c7",
+              "turn": 7,
+              "quote": "I relied on the resident's verbal summary rather than pulling up the film myself.",
+              "proposition": "Doctor did not pull up the x-ray film himself.",
+              "qud": "Did the witness personally review the discharge x-ray?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c8",
+              "turn": 8,
+              "quote": "Yes, I adjusted the morphine drip.",
+              "proposition": "Adjusted morphine drip.",
+              "qud": "Did the witness adjust the patient's morphine drip?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "alignment": {
+        "clusters": [
+          {
+            "label": "Closing phase duration",
+            "members": [
+              "E1",
+              "L1"
+            ]
+          },
+          {
+            "label": "STAT radiology alert before discharge",
+            "members": [
+              "E2",
+              "L2"
+            ]
+          },
+          {
+            "label": "Presence in OR 4 during final count",
+            "members": [
+              "E3",
+              "L3"
+            ]
+          },
+          {
+            "label": "Circulating nurse sponge log",
+            "members": [
+              "E4",
+              "L4"
+            ]
+          },
+          {
+            "label": "Operative report timing",
+            "members": [
+              "E5",
+              "L5"
+            ]
+          },
+          {
+            "label": "Postoperative day-one fever",
+            "members": [
+              "E6",
+              "L6"
+            ]
+          },
+          {
+            "label": "Prior work with Dr. Lin",
+            "members": [
+              "E7"
+            ]
+          },
+          {
+            "label": "Personal review of discharge x-ray",
+            "members": [
+              "E8",
+              "L7"
+            ]
+          },
+          {
+            "label": "Pain medication adjustment",
+            "members": [
+              "L8"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "E1",
+            "to": "L1",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask the duration of the closing phase.",
+            "underReadings": []
+          },
+          {
+            "from": "E2",
+            "to": "L2",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask whether the witness saw the radiology alert before discharge.",
+            "underReadings": []
+          },
+          {
+            "from": "E3",
+            "to": "L3",
+            "kind": "EXCLUDES",
+            "basis": "world",
+            "strength": "strict",
+            "gloss": "Being in the hallway taking a page excludes remaining inside Operating Room 4.",
+            "underReadings": []
+          },
+          {
+            "from": "E5",
+            "to": "L5",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask when the operative report was dictated/completed.",
+            "underReadings": [
+              {
+                "reading": "L5.r1",
+                "kind": "ORDER",
+                "gloss": "Starting dictation at 2:00 pm precedes finishing the backlog at 4:30 pm."
+              }
+            ]
+          },
+          {
+            "from": "E6",
+            "to": "L6",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask whether the patient had a fever on day one.",
+            "underReadings": []
+          },
+          {
+            "from": "E8",
+            "to": "L7",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask whether the witness personally reviewed the discharge x-ray.",
+            "underReadings": []
+          }
+        ]
+      },
+      "smoke": {
+        "flags": [
+          {
+            "earlierTurn": 1,
+            "laterTurn": 1,
+            "summary": "20 minutes vs 22 minutes closing phase"
+          },
+          {
+            "earlierTurn": 2,
+            "laterTurn": 2,
+            "summary": "Denied seeing radiology alert vs glanced at it before discharge"
+          },
+          {
+            "earlierTurn": 3,
+            "laterTurn": 3,
+            "summary": "Remained in OR 4 vs was in surgical suite hallway"
+          },
+          {
+            "earlierTurn": 5,
+            "laterTurn": 5,
+            "summary": "Dictated at 2:00 pm vs completed at 4:30 pm"
+          },
+          {
+            "earlierTurn": 8,
+            "laterTurn": 7,
+            "summary": "Reviewed x-ray personally vs relied on resident summary"
+          }
+        ]
+      },
+      "recheck": null
+    }
+  },
+  {
+    "id": "halvorsen-insider",
+    "title": "Victor Halvorsen - Merger Tip (Insider Trading)",
+    "subtitle": "Feb 2024 vs. Sep 2024 · Board call denial, trade timing tolerance, routine rebalancing",
+    "recordedWith": "Reference replay (verified QUD extraction)",
+    "earlier": "Deposition of Victor Halvorsen - February 6, 2024\n\nQ: Did you speak with any Meridian Biosciences board member during the week of October 9th?\nA: No, never. I had zero contact with anyone on Meridian's board that week.\n\nQ: What time did you place the buy order for 50,000 shares on October 11th?\nA: Around 10:00 am, right after the market settled.\n\nQ: Why did you purchase Meridian Biosciences shares that morning?\nA: It was a purely routine automated rebalancing of my healthcare allocation.\n\nQ: How many total brokerage accounts did you control in October?\nA: About 4 accounts across two firms.\n\nQ: Did you ever attend the Boston Biotech Summit with Director Michael Chen?\nA: No, I have never attended that summit.\n\nQ: Did you also buy shares of a broader tech ETF that same week?\nA: Yes, I picked up some QQQ on Tuesday.\n\nQ: Where were you vacationing in December?\nA: My family was skiing in Aspen.\n\nQ: Did you discuss Meridian with your brother-in-law before the announcement?\nA: No, I did not mention Meridian to him.",
+    "later": "Deposition of Victor Halvorsen - September 14, 2024\n\nQ: Phone records show an 11-minute call with Director Michael Chen on October 10th. Did you speak with him?\nA: Yes, Michael called me on October 10th and we spoke briefly about industry trends.\n\nQ: Your trade ticket shows execution at 10:08 am on October 11th. Does that match your memory?\nA: Yes, 10:08 am sounds right.\n\nQ: Did you manually override your advisor's hold limit to place the Meridian trade?\nA: I had to call the desk and manually override the single-stock cap because I wanted full size immediately.\n\nQ: Have you ever been to Boston for a biotech industry event?\nA: I've flown into Boston for healthcare conferences, sure.\n\nQ: Did you buy a tech ETF that week too?\nA: Yes, I bought shares of a tech index fund.\n\nQ: Did you mention Meridian to your brother-in-law before the public merger press release?\nA: I don't remember if Meridian came up at dinner that week.\n\nQ: Do you still hold the Meridian shares today?\nA: No, I tendered them in the buyout.",
+    "outputs": {
+      "extraction": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I had zero contact with anyone on Meridian's board that week.",
+              "proposition": "Zero contact with Meridian board week of Oct 9.",
+              "qud": "Did the witness speak with any Meridian board member during the week of October 9th?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Around 10:00 am",
+              "proposition": "Placed buy order around 10:00 am.",
+              "qud": "What time did the witness place the Meridian buy order on October 11th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 10:00 am",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "am",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "It was a purely routine automated rebalancing of my healthcare allocation.",
+              "proposition": "Trade was purely routine automated rebalancing.",
+              "qud": "Was the Meridian trade purely routine automated rebalancing?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 5,
+              "quote": "No, I have never attended that summit.",
+              "proposition": "Never attended the Boston Biotech Summit.",
+              "qud": "Had the witness ever attended the Boston Biotech Summit?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 6,
+              "quote": "Yes, I picked up some QQQ on Tuesday.",
+              "proposition": "Bought QQQ tech ETF on Tuesday.",
+              "qud": "Did the witness buy a tech ETF during the week of October 9th?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 7,
+              "quote": "My family was skiing in Aspen.",
+              "proposition": "Vacationed in Aspen in December.",
+              "qud": "Where did the witness vacation in December?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c7",
+              "turn": 8,
+              "quote": "No, I did not mention Meridian to him.",
+              "proposition": "Did not mention Meridian to brother-in-law.",
+              "qud": "Did the witness mention Meridian to his brother-in-law before the announcement?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Yes, Michael called me on October 10th and we spoke briefly about industry trends.",
+              "proposition": "Spoke with Director Michael Chen on Oct 10.",
+              "qud": "Did the witness speak with Meridian Director Michael Chen on October 10th?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Yes, 10:08 am sounds right.",
+              "proposition": "Trade executed at 10:08 am.",
+              "qud": "What time did the witness place the Meridian buy order on October 11th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "10:08 am",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "am",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I had to call the desk and manually override the single-stock cap because I wanted full size immediately.",
+              "proposition": "Manually overrode single-stock cap for full size.",
+              "qud": "Did the witness manually call the desk to override trading limits for the Meridian trade?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "I've flown into Boston for healthcare conferences, sure.",
+              "proposition": "Attended healthcare conferences in Boston.",
+              "qud": "Had the witness ever attended healthcare conferences in Boston?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Yes, I bought shares of a tech index fund.",
+              "proposition": "Bought shares of a tech index fund.",
+              "qud": "Did the witness buy a tech ETF during the week of October 9th?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "I don't remember if Meridian came up at dinner that week.",
+              "proposition": "Does not remember if Meridian came up.",
+              "qud": "Does the witness remember mentioning Meridian to his brother-in-law?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "extractionCheck": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I had zero contact with anyone on Meridian's board that week.",
+              "proposition": "Zero contact with Meridian board week of Oct 9.",
+              "qud": "Did the witness speak with any Meridian board member during the week of October 9th?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Around 10:00 am",
+              "proposition": "Placed buy order around 10:00 am.",
+              "qud": "What time did the witness place the Meridian buy order on October 11th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 10:00 am",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "am",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "It was a purely routine automated rebalancing of my healthcare allocation.",
+              "proposition": "Trade was purely routine automated rebalancing.",
+              "qud": "Was the Meridian trade purely routine automated rebalancing?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 5,
+              "quote": "No, I have never attended that summit.",
+              "proposition": "Never attended the Boston Biotech Summit.",
+              "qud": "Had the witness ever attended the Boston Biotech Summit?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 6,
+              "quote": "Yes, I picked up some QQQ on Tuesday.",
+              "proposition": "Bought QQQ tech ETF on Tuesday.",
+              "qud": "Did the witness buy a tech ETF during the week of October 9th?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 7,
+              "quote": "My family was skiing in Aspen.",
+              "proposition": "Vacationed in Aspen in December.",
+              "qud": "Where did the witness vacation in December?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c7",
+              "turn": 8,
+              "quote": "No, I did not mention Meridian to him.",
+              "proposition": "Did not mention Meridian to brother-in-law.",
+              "qud": "Did the witness mention Meridian to his brother-in-law before the announcement?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Yes, Michael called me on October 10th and we spoke briefly about industry trends.",
+              "proposition": "Spoke with Director Michael Chen on Oct 10.",
+              "qud": "Did the witness speak with Meridian Director Michael Chen on October 10th?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Yes, 10:08 am sounds right.",
+              "proposition": "Trade executed at 10:08 am.",
+              "qud": "What time did the witness place the Meridian buy order on October 11th?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "10:08 am",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "am",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I had to call the desk and manually override the single-stock cap because I wanted full size immediately.",
+              "proposition": "Manually overrode single-stock cap for full size.",
+              "qud": "Did the witness manually call the desk to override trading limits for the Meridian trade?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "I've flown into Boston for healthcare conferences, sure.",
+              "proposition": "Attended healthcare conferences in Boston.",
+              "qud": "Had the witness ever attended healthcare conferences in Boston?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Yes, I bought shares of a tech index fund.",
+              "proposition": "Bought shares of a tech index fund.",
+              "qud": "Did the witness buy a tech ETF during the week of October 9th?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "I don't remember if Meridian came up at dinner that week.",
+              "proposition": "Does not remember if Meridian came up.",
+              "qud": "Does the witness remember mentioning Meridian to his brother-in-law?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "alignment": {
+        "clusters": [
+          {
+            "label": "Contact with Meridian board (week of Oct 9)",
+            "members": [
+              "E1",
+              "L1"
+            ]
+          },
+          {
+            "label": "October 11 trade execution time",
+            "members": [
+              "E2",
+              "L2"
+            ]
+          },
+          {
+            "label": "Automated rebalancing vs. manual override",
+            "members": [
+              "E3",
+              "L3"
+            ]
+          },
+          {
+            "label": "Boston Biotech Summit vs. Boston conferences",
+            "members": [
+              "E4",
+              "L4"
+            ]
+          },
+          {
+            "label": "Tech ETF purchase",
+            "members": [
+              "E5",
+              "L5"
+            ]
+          },
+          {
+            "label": "December vacation",
+            "members": [
+              "E6"
+            ]
+          },
+          {
+            "label": "Tip to brother-in-law",
+            "members": [
+              "E7",
+              "L6"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "L1",
+            "to": "E1",
+            "kind": "ENTAILS",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Speaking with Meridian Director Michael Chen on October 10th entails speaking with a Meridian board member that week.",
+            "underReadings": []
+          },
+          {
+            "from": "E2",
+            "to": "L2",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask the time of the October 11th Meridian buy order.",
+            "underReadings": []
+          },
+          {
+            "from": "E3",
+            "to": "L3",
+            "kind": "EXCLUDES",
+            "basis": "world",
+            "strength": "strict",
+            "gloss": "Calling the desk to manually override a single-stock cap excludes a purely routine automated rebalancing.",
+            "underReadings": []
+          },
+          {
+            "from": "E4",
+            "to": "L4",
+            "kind": "ENTAILS",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Attending the specific Boston Biotech Summit entails attending healthcare conferences in Boston, not vice versa.",
+            "underReadings": []
+          },
+          {
+            "from": "E5",
+            "to": "L5",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both confirm buying a tech ETF/index fund that week.",
+            "underReadings": []
+          }
+        ]
+      },
+      "smoke": {
+        "flags": [
+          {
+            "earlierTurn": 1,
+            "laterTurn": 1,
+            "summary": "Zero board contact vs 11-minute call with Director Chen"
+          },
+          {
+            "earlierTurn": 2,
+            "laterTurn": 2,
+            "summary": "Around 10:00 am vs 10:08 am"
+          },
+          {
+            "earlierTurn": 3,
+            "laterTurn": 3,
+            "summary": "Purely routine automated rebalancing vs manual desk override"
+          },
+          {
+            "earlierTurn": 7,
+            "laterTurn": 4,
+            "summary": "Vacation in Aspen vs flying into Boston"
+          }
+        ]
+      },
+      "recheck": null
+    }
+  },
+  {
+    "id": "nair-tradesecret",
+    "title": "Priya Nair - Source Code Theft (Trade Secret)",
+    "subtitle": "May 2024 vs. Nov 2024 · Repo cloning denial, weekend cloud sync, late-night tolerance",
+    "recordedWith": "Reference replay (verified QUD extraction)",
+    "earlier": "Deposition of Priya Nair - May 9, 2024\n\nQ: Before resigning from Helios AI, did you copy any proprietary source code onto a personal device?\nA: No, never. I never copied any company repository onto personal hardware.\n\nQ: When did you return your company MacBook and badge?\nA: Friday afternoon at 4:00 pm, and after that I had zero access to Helios files.\n\nQ: What time did you submit your resignation email on May 1st?\nA: Around 11:00 pm.\n\nQ: How many engineers were on the core inference team?\nA: About 20 engineers.\n\nQ: Did you speak with Helios's competitor, NovaCore, before May 1st?\nA: No, I only started interviewing with NovaCore after I resigned.\n\nQ: Did you delete your browser history on the company laptop?\nA: No, I left the laptop untouched.\n\nQ: Did you attend the April architecture review?\nA: Yes, I presented the latency benchmarks.",
+    "later": "Deposition of Priya Nair - November 3, 2024\n\nQ: Forensic logs show a git clone of the inference-core repository to your personal MacBook on April 29th. Did you clone it?\nA: Yes, I cloned the inference repository to my personal laptop on April 29th to test a build at home.\n\nQ: Did you sync Helios design documents from your personal cloud drive over the weekend after returning your MacBook?\nA: I might have synced a backup folder on Saturday, yes.\n\nQ: Email headers show your resignation was sent at 11:12 pm on May 1st. Correct?\nA: Yes, 11:12 pm.\n\nQ: HR rosters show 19 engineers on the core inference team. Sound right?\nA: Yes, 19 engineers.\n\nQ: Calendar records show a coffee meeting with NovaCore's CTO on April 22nd. Did you meet him?\nA: We had coffee on April 22nd, though it was just an informal catch-up, not a formal interview.\n\nQ: Did you present latency benchmarks at the April architecture review?\nA: Yes, I presented those numbers.",
+    "outputs": {
+      "extraction": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I never copied any company repository onto personal hardware.",
+              "proposition": "Never copied company repo to personal hardware.",
+              "qud": "Did the witness copy any company repository onto personal hardware before resigning?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "after that I had zero access to Helios files.",
+              "proposition": "Zero access to Helios files after Friday 4 pm.",
+              "qud": "Did the witness have any access to Helios files after Friday afternoon?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "Around 11:00 pm.",
+              "proposition": "Sent resignation email around 11:00 pm.",
+              "qud": "What time did the witness send the resignation email on May 1st?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 11:00 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "About 20 engineers.",
+              "proposition": "About 20 engineers on team.",
+              "qud": "How many engineers were on the core inference team?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 20",
+              "unit": "engineers",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "No, I only started interviewing with NovaCore after I resigned.",
+              "proposition": "Did not speak/interview with NovaCore before May 1.",
+              "qud": "Did the witness speak with NovaCore before May 1st?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 7,
+              "quote": "Yes, I presented the latency benchmarks.",
+              "proposition": "Presented latency benchmarks in April.",
+              "qud": "Did the witness present latency benchmarks at the April architecture review?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Yes, I cloned the inference repository to my personal laptop on April 29th",
+              "proposition": "Cloned inference repo to personal laptop April 29.",
+              "qud": "Did the witness copy any company repository onto personal hardware before resigning?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I might have synced a backup folder on Saturday, yes.",
+              "proposition": "Synced Helios backup folder on Saturday.",
+              "qud": "Did the witness access or sync Helios files on the Saturday after returning the MacBook?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "Yes, 11:12 pm.",
+              "proposition": "Resignation email sent at 11:12 pm.",
+              "qud": "What time did the witness send the resignation email on May 1st?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "11:12 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Yes, 19 engineers.",
+              "proposition": "19 engineers on team.",
+              "qud": "How many engineers were on the core inference team?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "19",
+              "unit": "engineers",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "We had coffee on April 22nd",
+              "proposition": "Had coffee with NovaCore CTO on April 22.",
+              "qud": "Did the witness meet NovaCore's CTO on April 22nd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "the April 22 coffee was an informal catch-up rather than a formal job interview",
+                  "anchor": "it was just an informal catch-up, not a formal interview"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "Yes, I presented those numbers.",
+              "proposition": "Presented benchmarks.",
+              "qud": "Did the witness present latency benchmarks at the April architecture review?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "extractionCheck": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "I never copied any company repository onto personal hardware.",
+              "proposition": "Never copied company repo to personal hardware.",
+              "qud": "Did the witness copy any company repository onto personal hardware before resigning?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "after that I had zero access to Helios files.",
+              "proposition": "Zero access to Helios files after Friday 4 pm.",
+              "qud": "Did the witness have any access to Helios files after Friday afternoon?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "Around 11:00 pm.",
+              "proposition": "Sent resignation email around 11:00 pm.",
+              "qud": "What time did the witness send the resignation email on May 1st?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 11:00 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "About 20 engineers.",
+              "proposition": "About 20 engineers on team.",
+              "qud": "How many engineers were on the core inference team?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 20",
+              "unit": "engineers",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "No, I only started interviewing with NovaCore after I resigned.",
+              "proposition": "Did not speak/interview with NovaCore before May 1.",
+              "qud": "Did the witness speak with NovaCore before May 1st?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 7,
+              "quote": "Yes, I presented the latency benchmarks.",
+              "proposition": "Presented latency benchmarks in April.",
+              "qud": "Did the witness present latency benchmarks at the April architecture review?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Yes, I cloned the inference repository to my personal laptop on April 29th",
+              "proposition": "Cloned inference repo to personal laptop April 29.",
+              "qud": "Did the witness copy any company repository onto personal hardware before resigning?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "I might have synced a backup folder on Saturday, yes.",
+              "proposition": "Synced Helios backup folder on Saturday.",
+              "qud": "Did the witness access or sync Helios files on the Saturday after returning the MacBook?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "Yes, 11:12 pm.",
+              "proposition": "Resignation email sent at 11:12 pm.",
+              "qud": "What time did the witness send the resignation email on May 1st?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "11:12 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Yes, 19 engineers.",
+              "proposition": "19 engineers on team.",
+              "qud": "How many engineers were on the core inference team?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "19",
+              "unit": "engineers",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "We had coffee on April 22nd",
+              "proposition": "Had coffee with NovaCore CTO on April 22.",
+              "qud": "Did the witness meet NovaCore's CTO on April 22nd?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [
+                {
+                  "id": "r1",
+                  "gloss": "the April 22 coffee was an informal catch-up rather than a formal job interview",
+                  "anchor": "it was just an informal catch-up, not a formal interview"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "Yes, I presented those numbers.",
+              "proposition": "Presented benchmarks.",
+              "qud": "Did the witness present latency benchmarks at the April architecture review?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "alignment": {
+        "clusters": [
+          {
+            "label": "Cloning repository to personal laptop",
+            "members": [
+              "E1",
+              "L1"
+            ]
+          },
+          {
+            "label": "Weekend access to Helios files",
+            "members": [
+              "E2",
+              "L2"
+            ]
+          },
+          {
+            "label": "May 1 resignation email time",
+            "members": [
+              "E3",
+              "L3"
+            ]
+          },
+          {
+            "label": "Core inference team size",
+            "members": [
+              "E4",
+              "L4"
+            ]
+          },
+          {
+            "label": "Pre-resignation contact with NovaCore",
+            "members": [
+              "E5",
+              "L5"
+            ]
+          },
+          {
+            "label": "April architecture review",
+            "members": [
+              "E6",
+              "L6"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "E1",
+            "to": "L1",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask whether the witness copied a company repository onto personal hardware before resigning.",
+            "underReadings": []
+          },
+          {
+            "from": "L2",
+            "to": "E2",
+            "kind": "ENTAILS",
+            "basis": "world",
+            "strength": "strict",
+            "gloss": "Syncing a Helios backup folder on Saturday entails having access to Helios files after Friday afternoon.",
+            "underReadings": []
+          },
+          {
+            "from": "E3",
+            "to": "L3",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask what time the May 1st resignation email was sent.",
+            "underReadings": []
+          },
+          {
+            "from": "E4",
+            "to": "L4",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask the size of the core inference team.",
+            "underReadings": []
+          },
+          {
+            "from": "L5",
+            "to": "E5",
+            "kind": "ENTAILS",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Meeting NovaCore's CTO for coffee on April 22nd entails speaking with NovaCore before May 1st.",
+            "underReadings": [
+              {
+                "reading": "L5.r1",
+                "kind": "INDEPENDENT",
+                "gloss": "An informal coffee catch-up does not entail formal interviewing."
+              }
+            ]
+          },
+          {
+            "from": "E6",
+            "to": "L6",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both confirm presenting latency benchmarks in April.",
+            "underReadings": []
+          }
+        ]
+      },
+      "smoke": {
+        "flags": [
+          {
+            "earlierTurn": 1,
+            "laterTurn": 1,
+            "summary": "Never copied repo vs cloned inference repo to personal laptop"
+          },
+          {
+            "earlierTurn": 2,
+            "laterTurn": 2,
+            "summary": "Zero access after Friday vs synced backup Saturday"
+          },
+          {
+            "earlierTurn": 3,
+            "laterTurn": 3,
+            "summary": "11:00 pm vs 11:12 pm"
+          },
+          {
+            "earlierTurn": 4,
+            "laterTurn": 4,
+            "summary": "20 engineers vs 19 engineers"
+          },
+          {
+            "earlierTurn": 5,
+            "laterTurn": 5,
+            "summary": "No contact with NovaCore before May 1 vs coffee April 22"
+          }
+        ]
+      },
+      "recheck": null
+    }
+  },
+  {
+    "id": "castellano-bodycam",
+    "title": "Officer Ray Castellano - Traffic Stop (Civil Rights)",
+    "subtitle": "Mar 2023 vs. Dec 2023 · Court-reporter citations, glovebox reach vs. hands on wheel, bodycam switch",
+    "recordedWith": "Reference replay (verified QUD extraction)",
+    "earlier": "Deposition of Officer Ray Castellano - March 22, 2023\nPage 27\n08  Q: Officer, how far were you standing from the driver's window when you ordered him out?\n09  A: About 10 feet back near the rear fender.\n10  Q: Why did you deploy your taser during the stop?\n11  A: He suddenly lunged and reached toward the glovebox with his right hand.\n12  Q: Why is there no body-worn camera footage of the deployment?\n13  MS. GRANT: Objection, argumentative.\n14  A: My bodycam battery died spontaneously twenty minutes before the stop.\n15  Q: What time did you initiate the traffic stop on Route 9?\n16  A: Around 9:00 pm.\n17  Q: Did you issue a verbal warning before deploying the taser?\n18  A: Yes, I shouted twice to show his hands.\n19  Q: Was Officer Morales on scene before the taser was deployed?\n20  A: No, Morales arrived about three minutes later.\n21  Q: Were the overhead patrol lights activated?\n22  A: Yes, the lightbar was flashing the entire time.",
+    "later": "Deposition of Officer Ray Castellano - December 5, 2023\nPage 61\n04  Q: Measuring from the dashcam frame, you were approximately 11 feet from the driver's door, correct?\n05  A: Yes, 11 feet sounds right.\n06  Q: Having just watched the dashcam angle in Exhibit 4, where were the driver's hands right before you fired?\n07  A: Both of his hands stayed visible on top of the steering wheel.\n08  Q: The Axon audit log in Exhibit 7 records a manual long-press power-off at 8:59 pm. Did you press the power button?\n09  A: I must have tapped the power switch on my chest mount when adjusting my vest at 8:59 pm.\n10  Q: Dispatch logs show the stop began at 9:06 pm. Does that match?\n11  A: Yes, 9:06 pm.\n12  Q: Do you recall the exact words of your verbal warning?\n13  A: I don't remember the exact words I used.\n14  Q: Were your overhead patrol lights flashing during the stop?\n15  A: Yes, the lightbar was on.",
+    "outputs": {
+      "extraction": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "About 10 feet back",
+              "proposition": "Stood about 10 feet from driver's window.",
+              "qud": "How far was the witness standing from the driver's door?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 10",
+              "unit": "feet",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "He suddenly lunged and reached toward the glovebox with his right hand.",
+              "proposition": "Driver reached toward glovebox with right hand.",
+              "qud": "Did the driver reach toward the glovebox right before taser deployment?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "My bodycam battery died spontaneously twenty minutes before the stop.",
+              "proposition": "Bodycam battery died spontaneously 20 min before stop.",
+              "qud": "Did the witness's bodycam shut off due to a dead battery twenty minutes before the stop?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Around 9:00 pm.",
+              "proposition": "Initiated traffic stop around 9:00 pm.",
+              "qud": "What time did the witness initiate the traffic stop on Route 9?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 9:00 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Yes, I shouted twice to show his hands.",
+              "proposition": "Shouted twice to show hands.",
+              "qud": "Did the witness shout twice to show hands?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 7,
+              "quote": "Yes, the lightbar was flashing the entire time.",
+              "proposition": "Overhead patrol lights were flashing.",
+              "qud": "Were the overhead patrol lights flashing during the stop?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Yes, 11 feet sounds right.",
+              "proposition": "Stood 11 feet from driver's door.",
+              "qud": "How far was the witness standing from the driver's door?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "11",
+              "unit": "feet",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Both of his hands stayed visible on top of the steering wheel.",
+              "proposition": "Both of driver's hands stayed on steering wheel.",
+              "qud": "Did both of the driver's hands stay on top of the steering wheel right before taser deployment?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I must have tapped the power switch on my chest mount when adjusting my vest at 8:59 pm.",
+              "proposition": "Manually tapped power switch at 8:59 pm.",
+              "qud": "Did the witness manually power off the bodycam via the power switch at 8:59 pm?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Yes, 9:06 pm.",
+              "proposition": "Traffic stop began at 9:06 pm.",
+              "qud": "What time did the witness initiate the traffic stop on Route 9?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "9:06 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "I don't remember the exact words I used.",
+              "proposition": "Does not remember exact warning words.",
+              "qud": "Does the witness remember the exact words of the verbal warning?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "Yes, the lightbar was on.",
+              "proposition": "Overhead patrol lights were on.",
+              "qud": "Were the overhead patrol lights flashing during the stop?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "extractionCheck": {
+        "earlier": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "About 10 feet back",
+              "proposition": "Stood about 10 feet from driver's window.",
+              "qud": "How far was the witness standing from the driver's door?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "About 10",
+              "unit": "feet",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "He suddenly lunged and reached toward the glovebox with his right hand.",
+              "proposition": "Driver reached toward glovebox with right hand.",
+              "qud": "Did the driver reach toward the glovebox right before taser deployment?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "My bodycam battery died spontaneously twenty minutes before the stop.",
+              "proposition": "Bodycam battery died spontaneously 20 min before stop.",
+              "qud": "Did the witness's bodycam shut off due to a dead battery twenty minutes before the stop?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Around 9:00 pm.",
+              "proposition": "Initiated traffic stop around 9:00 pm.",
+              "qud": "What time did the witness initiate the traffic stop on Route 9?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "Around 9:00 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "Yes, I shouted twice to show his hands.",
+              "proposition": "Shouted twice to show hands.",
+              "qud": "Did the witness shout twice to show hands?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 7,
+              "quote": "Yes, the lightbar was flashing the entire time.",
+              "proposition": "Overhead patrol lights were flashing.",
+              "qud": "Were the overhead patrol lights flashing during the stop?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        },
+        "later": {
+          "claims": [
+            {
+              "id": "c1",
+              "turn": 1,
+              "quote": "Yes, 11 feet sounds right.",
+              "proposition": "Stood 11 feet from driver's door.",
+              "qud": "How far was the witness standing from the driver's door?",
+              "answerType": "quantity",
+              "answer": null,
+              "valueText": "11",
+              "unit": "feet",
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c2",
+              "turn": 2,
+              "quote": "Both of his hands stayed visible on top of the steering wheel.",
+              "proposition": "Both of driver's hands stayed on steering wheel.",
+              "qud": "Did both of the driver's hands stay on top of the steering wheel right before taser deployment?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c3",
+              "turn": 3,
+              "quote": "I must have tapped the power switch on my chest mount when adjusting my vest at 8:59 pm.",
+              "proposition": "Manually tapped power switch at 8:59 pm.",
+              "qud": "Did the witness manually power off the bodycam via the power switch at 8:59 pm?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c4",
+              "turn": 4,
+              "quote": "Yes, 9:06 pm.",
+              "proposition": "Traffic stop began at 9:06 pm.",
+              "qud": "What time did the witness initiate the traffic stop on Route 9?",
+              "answerType": "time",
+              "answer": null,
+              "valueText": "9:06 pm",
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": "pm",
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c5",
+              "turn": 5,
+              "quote": "I don't remember the exact words I used.",
+              "proposition": "Does not remember exact warning words.",
+              "qud": "Does the witness remember the exact words of the verbal warning?",
+              "answerType": "polar",
+              "answer": "no",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": true,
+              "readings": [],
+              "assumptions": []
+            },
+            {
+              "id": "c6",
+              "turn": 6,
+              "quote": "Yes, the lightbar was on.",
+              "proposition": "Overhead patrol lights were on.",
+              "qud": "Were the overhead patrol lights flashing during the stop?",
+              "answerType": "polar",
+              "answer": "yes",
+              "valueText": null,
+              "unit": null,
+              "whenText": null,
+              "windowText": null,
+              "meridiem": null,
+              "nonAssertion": false,
+              "readings": [],
+              "assumptions": []
+            }
+          ]
+        }
+      },
+      "alignment": {
+        "clusters": [
+          {
+            "label": "Distance from driver's door",
+            "members": [
+              "E1",
+              "L1"
+            ]
+          },
+          {
+            "label": "Driver's hand movement before taser",
+            "members": [
+              "E2",
+              "L2"
+            ]
+          },
+          {
+            "label": "Reason bodycam shut off",
+            "members": [
+              "E3",
+              "L3"
+            ]
+          },
+          {
+            "label": "Time of traffic stop",
+            "members": [
+              "E4",
+              "L4"
+            ]
+          },
+          {
+            "label": "Verbal warning",
+            "members": [
+              "E5",
+              "L5"
+            ]
+          },
+          {
+            "label": "Overhead patrol lights",
+            "members": [
+              "E6",
+              "L6"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "from": "E1",
+            "to": "L1",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask the officer's distance from the driver's door.",
+            "underReadings": []
+          },
+          {
+            "from": "E2",
+            "to": "L2",
+            "kind": "EXCLUDES",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Reaching toward the glovebox with the right hand directly excludes keeping both hands on top of the steering wheel.",
+            "underReadings": []
+          },
+          {
+            "from": "E3",
+            "to": "L3",
+            "kind": "EXCLUDES",
+            "basis": "world",
+            "strength": "strict",
+            "gloss": "A bodycam dying spontaneously 20 minutes before the stop excludes manually powering it off at 8:59 pm.",
+            "underReadings": []
+          },
+          {
+            "from": "E4",
+            "to": "L4",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both ask what time the traffic stop began.",
+            "underReadings": []
+          },
+          {
+            "from": "E6",
+            "to": "L6",
+            "kind": "SAME",
+            "basis": "lexical",
+            "strength": "strict",
+            "gloss": "Both confirm the overhead lightbar was on.",
+            "underReadings": []
+          }
+        ]
+      },
+      "smoke": {
+        "flags": [
+          {
+            "earlierTurn": 1,
+            "laterTurn": 1,
+            "summary": "10 feet vs 11 feet"
+          },
+          {
+            "earlierTurn": 2,
+            "laterTurn": 2,
+            "summary": "Reached toward glovebox vs both hands stayed on wheel"
+          },
+          {
+            "earlierTurn": 3,
+            "laterTurn": 3,
+            "summary": "Battery died 20 min before vs manual power-off at 8:59 pm"
+          },
+          {
+            "earlierTurn": 4,
+            "laterTurn": 4,
+            "summary": "9:00 pm vs 9:06 pm"
+          }
+        ]
+      },
+      "recheck": null
+    }
+  }
+]

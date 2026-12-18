@@ -1,14 +1,69 @@
-import type { RelationKindT } from "../schema";
+import type { Alignment, RelationKindT, Smoke } from "../schema";
+
+/**
+ * Scoring constants & types — single source of truth for the deterministic engine.
+ * Every penalty is one of two doubt sizes (SMALL_DOUBT = 0.9, REAL_DOUBT = 0.6)
+ * plus one linguistic halo rule (half the stated granularity).
+ */
+
+export const SMALL_DOUBT = 0.9;
+export const REAL_DOUBT = 0.6;
+
+export const DERIVATION = {
+  lexical: 1.0,
+  worldStrict: SMALL_DOUBT,
+  worldDefault: REAL_DOUBT,
+  anchoredReconciliation: REAL_DOUBT,
+} as const;
+
+export const COMMITMENT = {
+  asserted: 1.0,
+  plausibility: SMALL_DOUBT,
+  possibility: REAL_DOUBT,
+} as const;
+
+export const GROUNDING_PER_ASSUMPTION = SMALL_DOUBT;
+export const GROUNDING_SINGLE_RUN = SMALL_DOUBT;
+export const BANDS = { high: 75, medium: 45 } as const;
+
+/** Halo = half the granularity of a stated clock time (Lasersohn 1999; Krifka 2007). */
+export function timeHaloMinutes(minute: number): number {
+  if (minute === 0) return 30;
+  if (minute === 30) return 15;
+  if (minute === 15 || minute === 45) return 7.5;
+  if (minute % 5 === 0) return 2.5;
+  return 0.5;
+}
+
+/** Halo = half the granularity of a stated quantity, capped at 10% of magnitude. */
+export function quantityHalo(value: number): number {
+  const abs = Math.abs(value);
+  if (abs === 0) return 0;
+  if (!Number.isInteger(abs)) {
+    const decimals = (abs.toString().split(".")[1] ?? "").length;
+    return 0.5 * Math.pow(10, -decimals);
+  }
+  let g = 1;
+  while (abs % (g * 10) === 0) g *= 10;
+  if (g === 1 && abs % 5 === 0) g = 5;
+  return Math.min(g / 2, Math.max(0.5, 0.1 * abs));
+}
+
+export const DAY_PARTS: Record<string, { start: number; end: number; halo: number }> = {
+  morning: { start: 5 * 60, end: 12 * 60, halo: 60 },
+  afternoon: { start: 12 * 60, end: 17 * 60, halo: 60 },
+  evening: { start: 17 * 60, end: 24 * 60, halo: 60 },
+  night: { start: 20 * 60, end: 30 * 60, halo: 60 },
+  "all day": { start: 6 * 60, end: 24 * 60, halo: 60 },
+};
 
 export type Side = "earlier" | "later";
 
 export interface Turn {
-  index: number; // 1-based
+  index: number;
   question: string;
   answer: string;
-  /** Optional court-reporter page:line citation if present in transcript (e.g. "p. 14:12") */
   citation?: string | null;
-  /** Counsel objections/colloquy stripped out of witness answer spans */
   objections?: string[];
 }
 
@@ -18,14 +73,14 @@ export interface ParsedTranscript {
   title: string;
   witness: string | null;
   dateISO: string | null;
-  dateLabel: string; // "March 14, 2023"
-  shortLabel: string; // "Mar 2023"
+  dateLabel: string;
+  shortLabel: string;
   turns: Turn[];
 }
 
 export interface Interval {
-  lo: number; // stated lower bound (minutes from ref-day midnight, or quantity)
-  hi: number; // stated upper bound
+  lo: number;
+  hi: number;
   haloLo: number;
   haloHi: number;
   text: string;
@@ -43,11 +98,11 @@ export interface Hedge {
 export type Stability = "stable" | "single" | "unstable";
 
 export interface Claim {
-  id: string; // E1, L3 ...
+  id: string;
   side: Side;
   turn: number;
   quote: string;
-  span: { start: number; end: number } | null; // offsets inside the turn's answer
+  span: { start: number; end: number } | null;
   proposition: string;
   qud: string;
   answerType: "polar" | "time" | "quantity" | "free";
@@ -81,7 +136,7 @@ export interface LedgerLine {
 }
 
 export interface Score {
-  value: number; // 0-100
+  value: number;
   band: "High" | "Medium" | "Low";
   D: number;
   C: number;
@@ -95,24 +150,24 @@ export interface NormalizedRelation {
   basis: "lexical" | "world";
   strength: "strict" | "default";
   gloss: string;
-  /** Orientation relative to the pair: true if relation "from" is the earlier claim. */
   fromEarlier: boolean;
 }
 
 export interface Finding {
   id: string;
-  earlier: string; // claim id
-  later: string; // claim id
+  earlier: string;
+  later: string;
   relation: NormalizedRelation;
   status: "conflict" | "dismissed" | "consistent" | "review";
   type: "DIRECT" | "INFERENTIAL" | null;
   reason: ReasonCode | null;
   headline: string;
   explanation: string;
-  premise: string | null; // the bridge, for INFERENTIAL
+  premise: string | null;
   reconciliation: { gloss: string; anchor: string; side: Side } | null;
   score: Score | null;
   flipPoint: string | null;
+  crossExamQuestion?: string | null;
   crossCheck: { agreed: boolean; summary: string } | null;
   gap: { raw: number; allowance: number; unit: string } | null;
 }
@@ -152,7 +207,6 @@ export interface ReviewItem {
   text: string;
   claimIds: string[];
   turns: { side: Side; turn: number }[];
-  /** Present when kind === "VERIFY_DIRECTION" so UI can offer one-click arrow flip */
   relationPair?: { earlierId: string; laterId: string };
 }
 
@@ -180,9 +234,8 @@ export interface AnalysisResult {
   earlier: ParsedTranscript;
   later: ParsedTranscript;
   claims: Record<string, Claim>;
-  /** Kept so the UI can perform instant <2ms deterministic recomputation on attorney edits */
-  alignment?: import("../schema").Alignment;
-  smoke?: import("../schema").Smoke | null;
+  alignment?: Alignment;
+  smoke?: Smoke | null;
   issues: Issue[];
   dismissed: Finding[];
   review: ReviewItem[];

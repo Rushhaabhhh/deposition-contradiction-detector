@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import {
-  AlertTriangle,
-  ArrowRight,
+  Bookmark,
   ChevronDown,
   ChevronUp,
-  Info,
+  CornerDownRight,
+  EyeOff,
+  MessageSquareQuote,
   Scale,
-  ShieldAlert,
   SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import type { Claim, Finding, Issue, ParsedTranscript } from "@/lib/engine/types";
 import type { HighlightTarget } from "./TranscriptPane";
@@ -30,72 +29,31 @@ interface IssueCardProps {
   later: ParsedTranscript;
   onHighlight: (earlierTarget: HighlightTarget, laterTarget: HighlightTarget) => void;
   onOverride?: (action: LogicOverrideAction) => void;
+  pinned?: boolean;
+  onTogglePin?: () => void;
+  onDismissCard?: () => void;
+  index?: number;
 }
 
-const BAND_STYLE = {
-  High: "bg-slate-900 text-white",
-  Medium: "bg-slate-700 text-white",
-  Low: "bg-slate-200 text-slate-800",
-} as const;
-
-function ScoreLedger({ finding }: { finding: Finding }) {
-  const [open, setOpen] = useState(false);
-  if (!finding.score) return null;
-  const s = finding.score;
-
+function ScoreBadge({ score, band }: { score: number; band: "High" | "Medium" | "Low" }) {
+  const tone =
+    band === "High"
+      ? "bg-slate-900 text-white"
+      : band === "Medium"
+        ? "bg-slate-100 text-slate-800 ring-1 ring-slate-300/80"
+        : "bg-slate-50 text-slate-600 ring-1 ring-slate-200";
   return (
-    <div className="mt-3 rounded-lg border border-[#ebe7df] bg-[#faf9f6]">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100/60 transition-colors"
-      >
-        <span className="flex items-center gap-2">
-          <Scale className="h-3.5 w-3.5 text-slate-500" />
-          <span>
-            Score ledger:{" "}
-            <span className="font-mono text-slate-900">
-              D({s.D}) × C({s.C}) × R({s.R}) × G({s.G}) = {s.value}
-            </span>
-          </span>
-        </span>
-        {open ? <ChevronUp className="h-3.5 w-3.5 text-slate-500" /> : <ChevronDown className="h-3.5 w-3.5 text-slate-500" />}
-      </button>
-
-      {open && (
-        <div className="border-t border-[#ebe7df] px-3 py-2.5 space-y-2">
-          <div className="divide-y divide-[#efece6]">
-            {s.ledger.map((line, i) => (
-              <div key={i} className="flex items-start justify-between gap-3 py-1.5 text-xs">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded bg-slate-200/80 font-mono text-[10px] font-bold text-slate-700">
-                      {line.factor}
-                    </span>
-                    <span className="font-medium text-slate-800">{line.label}</span>
-                  </div>
-                  <p className="mt-0.5 pl-5.5 text-[11px] text-slate-500">{line.rationale}</p>
-                </div>
-                <span className="shrink-0 font-mono text-xs font-semibold text-slate-900">
-                  ×{line.multiplier}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {finding.flipPoint && (
-            <div className="rounded-md bg-white border border-[#e6e2da] px-2.5 py-2 text-[11px] text-slate-600">
-              <span className="font-semibold text-slate-800">Flip point: </span>
-              {finding.flipPoint}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-sm font-semibold ${tone}`}
+      title="Deterministic confidence score (D × C × R × G). Computed by code, never from an LLM."
+    >
+      {score}
+      <span className="font-sans text-xs font-medium opacity-80">{band}</span>
+    </span>
   );
 }
 
-function FindingBlock({
+function FindingDetail({
   finding,
   claims,
   earlier,
@@ -112,7 +70,7 @@ function FindingBlock({
   onOverride?: (action: LogicOverrideAction) => void;
   supporting?: boolean;
 }) {
-  const [showLogic, setShowLogic] = useState(false);
+  const [drawer, setDrawer] = useState<"none" | "score" | "logic" | "crossexam">("none");
   const cE = claims[finding.earlier];
   const cL = claims[finding.later];
   if (!cE || !cL) return null;
@@ -126,18 +84,18 @@ function FindingBlock({
     );
   };
 
+  const toggle = (target: "score" | "logic" | "crossexam") =>
+    setDrawer((cur) => (cur === target ? "none" : target));
+
   return (
-    <div className={supporting ? "mt-3 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 p-3" : ""}>
+    <div className={supporting ? "mt-5 pt-5 border-t border-[#f1efe9]" : ""}>
       {supporting && (
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+        <div className="mb-3 flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <CornerDownRight className="h-3.5 w-3.5 text-slate-400" />
             Supporting point · {finding.type}
           </span>
-          {finding.score && (
-            <span className="rounded-full bg-slate-200 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
-              Score {finding.score.value} · {finding.score.band}
-            </span>
-          )}
+          {finding.score && <ScoreBadge score={finding.score.value} band={finding.score.band} />}
         </div>
       )}
 
@@ -147,171 +105,227 @@ function FindingBlock({
         role="button"
         tabIndex={0}
         onKeyDown={(e) => e.key === "Enter" && triggerHighlight()}
-        className="group grid grid-cols-1 gap-2.5 sm:grid-cols-2 cursor-pointer"
+        className="group grid grid-cols-1 gap-3 sm:grid-cols-2 cursor-pointer"
         title="Click to highlight both quotes in the source transcripts"
       >
-        <div className="rounded-lg border border-[#e8e4dc] bg-[#fcfbf8] p-3 group-hover:border-slate-400 transition-colors">
-          <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1">
-            <span className="font-semibold text-slate-700">{earlier.shortLabel}</span>
-            <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
-              Q{cE.turn} / A{cE.turn}
-            </span>
+        <div className="rounded-xl border border-[#eceae4] bg-[#fbfaf8] px-4 py-3.5 transition-all duration-150 group-hover:border-slate-300 group-hover:bg-white">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+            <span className="font-semibold text-slate-600">{earlier.shortLabel}</span>
+            <span className="font-mono text-xs text-slate-500">Q{cE.turn}</span>
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-900">“{cE.quote}”</p>
+          <p className="text-[15.5px] leading-relaxed text-slate-900">“{cE.quote}”</p>
         </div>
 
-        <div className="rounded-lg border border-[#e8e4dc] bg-[#fcfbf8] p-3 group-hover:border-slate-400 transition-colors">
-          <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1">
-            <span className="font-semibold text-slate-700">{later.shortLabel}</span>
-            <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
-              Q{cL.turn} / A{cL.turn}
-            </span>
+        <div className="rounded-xl border border-[#eceae4] bg-[#fbfaf8] px-4 py-3.5 transition-all duration-150 group-hover:border-slate-300 group-hover:bg-white">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+            <span className="font-semibold text-slate-600">{later.shortLabel}</span>
+            <span className="font-mono text-xs text-slate-500">Q{cL.turn}</span>
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-900">“{cL.quote}”</p>
+          <p className="text-[15.5px] leading-relaxed text-slate-900">“{cL.quote}”</p>
         </div>
       </div>
 
-      {/* Why this type */}
-      <div className="mt-3 space-y-2 text-xs leading-relaxed">
-        <div className="flex items-start gap-2 text-slate-700">
-          <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-          <div>
-            <span className="font-semibold text-slate-900">Why {finding.type}: </span>
-            {finding.explanation}
-          </div>
+      {/* Clear plain-English explanation */}
+      <p className="mt-3.5 text-[14.5px] leading-relaxed text-slate-700">{finding.explanation}</p>
+
+      {/* Inferential bridge or likely explanation */}
+      {(finding.reconciliation || finding.premise) && (
+        <div className="mt-3 rounded-lg border-l-[3px] border-amber-400 bg-amber-50/45 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-slate-700">
+          {finding.reconciliation ? (
+            <>
+              <span className="font-semibold text-slate-900">Likely witness explanation: </span>
+              {finding.reconciliation.gloss}
+              <span className="text-slate-500"> (Anchor: “{finding.reconciliation.anchor}”)</span>
+            </>
+          ) : (
+            <>
+              <span className="font-semibold text-slate-900">Requires premise: </span>
+              {finding.premise}
+            </>
+          )}
         </div>
+      )}
 
-        {finding.premise && (
-          <div className="rounded-lg border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-amber-950">
-            <span className="font-semibold">Bridge premise: </span>
-            {finding.premise}
-          </div>
-        )}
-
-        {finding.reconciliation && (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700">
-            <span className="font-semibold text-slate-900">Likely explanation from witness: </span>
-            {finding.reconciliation.gloss}
-            <span className="ml-1 text-slate-500">
-              (Record anchor: “{finding.reconciliation.anchor}”)
-            </span>
-          </div>
-        )}
-      </div>
-
-      <ScoreLedger finding={finding} />
-
-      {onOverride && (
-        <div className="mt-2">
+      {/* Quiet disclosure bar */}
+      <div className="mt-4 flex flex-wrap items-center gap-5 text-xs text-slate-500 no-print">
+        {finding.score && (
           <button
             type="button"
-            onClick={() => setShowLogic((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-slate-900"
+            onClick={() => toggle("score")}
+            className={`inline-flex items-center gap-1.5 font-medium transition-colors ${
+              drawer === "score" ? "text-slate-900" : "hover:text-slate-900"
+            }`}
           >
-            <SlidersHorizontal className="h-3 w-3" />
-            <span>{showLogic ? "Hide" : "Inspect / override"} extracted logic</span>
+            <Scale className="h-3.5 w-3.5" />
+            <span>Score breakdown</span>
+            {drawer === "score" ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
+        )}
 
-          {showLogic && (
-            <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50/90 p-3 text-[11px] space-y-2">
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="rounded bg-white border border-slate-200 p-2">
-                  <div className="font-mono text-[10px] text-slate-500">{cE.id} · QUD ({cE.answerType})</div>
-                  <div className="text-slate-800 mt-0.5">{cE.qud}</div>
-                  {cE.answerType === "polar" && cE.answer && (
-                    <div className="mt-1.5 flex items-center justify-between">
-                      <span className="font-mono text-slate-600">Answer: <strong>{cE.answer}</strong></span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOverride({
-                            type: "flip_answer",
-                            claimId: cE.id,
-                            earlierId: cE.id,
-                            laterId: cL.id,
-                            description: `Flipped ${cE.id} polarity from "${cE.answer}" to "${cE.answer === "yes" ? "no" : "yes"}"`,
-                          })
-                        }
-                        className="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-medium text-slate-700 hover:bg-slate-200"
-                      >
-                        Flip to {cE.answer === "yes" ? "no" : "yes"}
-                      </button>
-                    </div>
-                  )}
+        {finding.crossExamQuestion && (
+          <button
+            type="button"
+            onClick={() => toggle("crossexam")}
+            className={`inline-flex items-center gap-1.5 font-medium transition-colors ${
+              drawer === "crossexam" ? "text-slate-900" : "hover:text-slate-900"
+            }`}
+          >
+            <MessageSquareQuote className="h-3.5 w-3.5" />
+            <span>Cross-exam</span>
+            {drawer === "crossexam" ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+        )}
+
+        {onOverride && (
+          <button
+            type="button"
+            onClick={() => toggle("logic")}
+            className={`inline-flex items-center gap-1.5 font-medium transition-colors ${
+              drawer === "logic" ? "text-slate-900" : "hover:text-slate-900"
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Verify logic</span>
+            {drawer === "logic" ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+        )}
+      </div>
+
+      {/* Expandable Score Ledger */}
+      {drawer === "score" && finding.score && (
+        <div className="mt-3.5 rounded-xl border border-[#eceae4] bg-[#fbfaf8] p-4 text-[13px] space-y-3 animate-fade-up">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-slate-600">Deterministic formula</span>
+            <span className="font-mono font-semibold text-slate-900">
+              D({finding.score.D}) × C({finding.score.C}) × R({finding.score.R}) × G({finding.score.G}) = {finding.score.value}
+            </span>
+          </div>
+
+          <div className="divide-y divide-[#efede7]">
+            {finding.score.ledger.map((line, i) => (
+              <div key={i} className="flex items-start justify-between gap-3 py-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-slate-400">{line.factor}</span>
+                    <span className="font-medium text-slate-800">{line.label}</span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-slate-500">{line.rationale}</p>
                 </div>
-
-                <div className="rounded bg-white border border-slate-200 p-2">
-                  <div className="font-mono text-[10px] text-slate-500">{cL.id} · QUD ({cL.answerType})</div>
-                  <div className="text-slate-800 mt-0.5">{cL.qud}</div>
-                  {cL.answerType === "polar" && cL.answer && (
-                    <div className="mt-1.5 flex items-center justify-between">
-                      <span className="font-mono text-slate-600">Answer: <strong>{cL.answer}</strong></span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOverride({
-                            type: "flip_answer",
-                            claimId: cL.id,
-                            earlierId: cE.id,
-                            laterId: cL.id,
-                            description: `Flipped ${cL.id} polarity from "${cL.answer}" to "${cL.answer === "yes" ? "no" : "yes"}"`,
-                          })
-                        }
-                        className="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-medium text-slate-700 hover:bg-slate-200"
-                      >
-                        Flip to {cL.answer === "yes" ? "no" : "yes"}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
-                <span className="font-mono text-slate-700">
-                  Relation: <strong>{finding.relation.kind}</strong> ({finding.relation.basis} · {finding.relation.strength})
+                <span className="shrink-0 font-mono text-xs font-semibold text-slate-800">
+                  ×{line.multiplier}
                 </span>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOverride({
-                        type: "flip_basis",
-                        earlierId: cE.id,
-                        laterId: cL.id,
-                        description: `Changed relation basis (${cE.id}↔${cL.id}) from ${finding.relation.basis} to ${finding.relation.basis === "lexical" ? "world" : "lexical"}`,
-                      })
-                    }
-                    className="rounded border border-slate-300 bg-white px-2 py-0.5 font-medium text-slate-700 hover:bg-slate-100"
-                  >
-                    Switch to {finding.relation.basis === "lexical" ? "world premise" : "lexical"}
-                  </button>
-                  {(finding.relation.kind === "ENTAILS" || finding.relation.kind === "ORDER") && (
+              </div>
+            ))}
+          </div>
+
+          {finding.flipPoint && (
+            <p className="pt-2.5 border-t border-[#efede7] text-xs text-slate-600">
+              <span className="font-semibold text-slate-800">Flip point: </span>
+              {finding.flipPoint}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Expandable Suggested Cross-Examination Question */}
+      {drawer === "crossexam" && finding.crossExamQuestion && (
+        <div className="mt-3.5 rounded-xl border border-[#eceae4] bg-[#fbfaf8] p-4 text-[13.5px] leading-relaxed text-slate-800 animate-fade-up">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Suggested Cross-Examination Question
+          </div>
+          <p className="italic text-slate-800">{finding.crossExamQuestion}</p>
+        </div>
+      )}
+
+      {/* Expandable Logic Inspector / Override */}
+      {drawer === "logic" && onOverride && (
+        <div className="mt-3.5 rounded-xl border border-[#eceae4] bg-[#fbfaf8] p-4 text-xs space-y-3 animate-fade-up">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {[cE, cL].map((c) => (
+              <div key={c.id} className="rounded-lg bg-white border border-[#eceae4] p-3">
+                <div className="font-mono text-[11px] text-slate-400">{c.id} · {c.answerType}</div>
+                <p className="mt-1 text-[13px] text-slate-800 leading-relaxed">{c.qud}</p>
+                {c.answerType === "polar" && c.answer && (
+                  <div className="mt-2.5 flex items-center justify-between">
+                    <span className="font-mono text-xs text-slate-500">
+                      Answer: <strong className="text-slate-900">{c.answer}</strong>
+                    </span>
                     <button
                       type="button"
                       onClick={() =>
                         onOverride({
-                          type: "flip_direction",
+                          type: "flip_answer",
+                          claimId: c.id,
                           earlierId: cE.id,
                           laterId: cL.id,
-                          description: `Reversed ${finding.relation.kind} arrow between ${cE.id} and ${cL.id}`,
+                          description: `Flipped ${c.id} polarity from "${c.answer}" to "${c.answer === "yes" ? "no" : "yes"}"`,
                         })
                       }
-                      className="rounded border border-slate-300 bg-white px-2 py-0.5 font-medium text-slate-700 hover:bg-slate-100"
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
                     >
-                      Flip arrow direction
+                      Flip to {c.answer === "yes" ? "no" : "yes"}
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#efede7]">
+            <span className="font-mono text-xs text-slate-600">
+              {finding.relation.kind} ({finding.relation.basis} · {finding.relation.strength})
+            </span>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  onOverride({
+                    type: "flip_basis",
+                    earlierId: cE.id,
+                    laterId: cL.id,
+                    description: `Switched relation basis (${cE.id}↔${cL.id}) to ${finding.relation.basis === "lexical" ? "world" : "lexical"}`,
+                  })
+                }
+                className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              >
+                Switch to {finding.relation.basis === "lexical" ? "world" : "lexical"}
+              </button>
+              {(finding.relation.kind === "ENTAILS" || finding.relation.kind === "ORDER") && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOverride({
+                      type: "flip_direction",
+                      earlierId: cE.id,
+                      laterId: cL.id,
+                      description: `Reversed ${finding.relation.kind} arrow between ${cE.id} and ${cL.id}`,
+                    })
+                  }
+                  className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Flip arrow
+                </button>
+              )}
             </div>
-          )}
+          </div>
         </div>
       )}
     </div>
   );
 }
 
-export function IssueCard({ issue, claims, earlier, later, onHighlight, onOverride }: IssueCardProps) {
+export function IssueCard({
+  issue,
+  claims,
+  earlier,
+  later,
+  onHighlight,
+  onOverride,
+  pinned,
+  onTogglePin,
+  onDismissCard,
+  index = 0,
+}: IssueCardProps) {
   const [showSupporting, setShowSupporting] = useState(false);
   const isDirect = issue.type === "DIRECT";
   const primary = issue.findings[0];
@@ -319,47 +333,76 @@ export function IssueCard({ issue, claims, earlier, later, onHighlight, onOverri
 
   return (
     <article
-      className={`rounded-xl border bg-white p-4 shadow-xs transition-shadow hover:shadow-sm ${
-        isDirect ? "border-rose-200/90 border-l-4 border-l-rose-700" : "border-amber-200/90 border-l-4 border-l-amber-600"
+      style={{ animationDelay: `${Math.min(index * 45, 220)}ms` }}
+      className={`animate-fade-up rounded-xl border bg-white p-6 transition-shadow duration-200 hover:shadow-[0_4px_20px_rgba(15,23,42,0.05)] ${
+        pinned ? "border-slate-900/40 ring-1 ring-slate-900/10" : "border-[#e7e5df]"
       }`}
     >
-      {/* Header row */}
-      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+      {/* Header */}
+      <div className="flex items-start justify-between gap-3 mb-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 mb-1.5">
             <span
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
+              className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                 isDirect
-                  ? "bg-rose-50 text-rose-800 ring-1 ring-rose-200"
-                  : "bg-amber-50 text-amber-900 ring-1 ring-amber-200"
+                  ? "bg-rose-50 text-rose-800 ring-1 ring-rose-200/80"
+                  : "bg-amber-50 text-amber-800 ring-1 ring-amber-200/80"
               }`}
-              title={
-                isDirect
-                  ? "Follows from word meaning alone under default reading with no record-anchored reconciliation."
-                  : "Requires a world-knowledge premise or faces a record-anchored innocent reading."
-              }
             >
-              {isDirect ? <ShieldAlert className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
               {issue.type}
             </span>
-            <h3 className="font-serif-legal text-base font-bold text-slate-900">{issue.label}</h3>
+            {pinned && (
+              <span className="inline-flex items-center rounded-md bg-slate-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                Pinned
+              </span>
+            )}
+            {issue.annotations.map((ann, idx) => (
+              <span
+                key={idx}
+                title={ann.text}
+                className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+              >
+                {ann.kind === "MEMORY_RETREAT" ? "Memory retreat" : "Scope drift"}
+              </span>
+            ))}
           </div>
+          <h3 className="font-serif-legal text-xl font-semibold leading-snug text-slate-900">
+            {issue.label}
+          </h3>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${BAND_STYLE[issue.band]}`}
-            title="Deterministic score: D × C × R × G (0–100). Never from an LLM."
-          >
-            {issue.score}
-            <span className="font-sans text-[10px] font-medium opacity-80">· {issue.band}</span>
-          </span>
+          <ScoreBadge score={issue.score} band={issue.band} />
+          {onTogglePin && (
+            <button
+              type="button"
+              onClick={onTogglePin}
+              title={pinned ? "Unpin from priority brief" : "Pin for cross-examination"}
+              className={`rounded-lg p-1.5 transition-colors no-print ${
+                pinned
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+            </button>
+          )}
+          {onDismissCard && (
+            <button
+              type="button"
+              onClick={onDismissCard}
+              title="Hide from brief (counsel triage)"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors no-print"
+            >
+              <EyeOff className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       </div>
 
       {/* Primary finding */}
       {primary && (
-        <FindingBlock
+        <FindingDetail
           finding={primary}
           claims={claims}
           earlier={earlier}
@@ -369,45 +412,24 @@ export function IssueCard({ issue, claims, earlier, later, onHighlight, onOverri
         />
       )}
 
-      {/* Issue-level annotations (Memory Retreat, Scope Drift) */}
-      {issue.annotations.length > 0 && (
-        <div className="mt-3 space-y-1.5">
-          {issue.annotations.map((ann, idx) => (
-            <div
-              key={idx}
-              className="flex items-start gap-2 rounded-lg border border-indigo-200/70 bg-indigo-50/50 px-3 py-2 text-xs text-indigo-950"
-            >
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
-              <div>
-                <span className="font-semibold uppercase tracking-wide text-[10px] text-indigo-700 mr-1.5">
-                  {ann.kind.replace("_", " ")}
-                </span>
-                {ann.text}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Nested supporting findings (e.g., neighbor Tom folded under Evening) */}
+      {/* Supporting points disclosure */}
       {supporting.length > 0 && (
-        <div className="mt-3 pt-2 border-t border-[#efece6]">
+        <div className="mt-4 pt-3.5 border-t border-[#f3f1ec]">
           <button
             type="button"
             onClick={() => setShowSupporting((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-slate-900 transition-colors"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-600" />
             <span>
-              {showSupporting ? "Hide" : "Show"} {supporting.length} supporting{" "}
-              {supporting.length === 1 ? "point" : "points"} in this issue
+              {showSupporting ? "Hide" : "View"} {supporting.length} supporting{" "}
+              {supporting.length === 1 ? "point" : "points"}
             </span>
-            {showSupporting ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            {showSupporting ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
 
           {showSupporting &&
             supporting.map((sf) => (
-              <FindingBlock
+              <FindingDetail
                 key={sf.id}
                 finding={sf}
                 claims={claims}
