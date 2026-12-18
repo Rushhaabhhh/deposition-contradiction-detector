@@ -1,36 +1,41 @@
 # Deposition Contradiction Detector
 
-A litigation-grade deposition contradiction detector that compares two sworn transcripts from the same witness, separates **Direct**, **Inferential**, and **False Positive** contradictions, keeps false positives out of counsel's primary workflow (while keeping them auditable), and computes **100% deterministic, auditable confidence scores** — with zero LLM score, severity, or probability pass-through.
+A litigation-grade deposition contradiction detector that compares two sworn transcripts from the same witness, separates **Direct**, **Inferential**, and **False Positive** contradictions, keeps false positives out of counsel's primary workflow (while keeping them auditable), and computes **100% deterministic, auditable confidence scores**, with zero LLM score, severity, or probability pass-through.
 
 > **Docs:** [docs/approach.md](docs/approach.md) (QUD + Natural Logic foundations) · [docs/journal.md](docs/journal.md) (engineering evolution) · [benchmarks/latest-report.md](benchmarks/latest-report.md) (blind live benchmark report)
 
 ---
 
-## Walkthrough Video
+## [▶ Watch the Walkthrough Video on YouTube](https://www.youtube.com/watch?v=dNBv4yDhYBU)
 
-**[▶ Watch the full code, architecture, and live demo walkthrough (`docs/walkthrough.mp4`)](docs/walkthrough.mp4)**
-
-| Timestamp | Section |
-|---|---|
-| `0:00` | Single-command startup (`./run.sh`) & session-only API Key modal |
-| `0:29` | Live Marcus Webb workspace — quote-to-transcript highlight, Cross-exam, Score breakdown, Sleep flip point |
-| `1:11` | Auditable False Positives & Elena Torres overlapping tolerance halos on Timeline |
-| `1:37` | Architecture deep dive — tradeoffs, blind parallel extraction, `polar \| time \| qty`, `auto-chunk >6k`, answer-blind alignment |
-| `3:18` | `D × C × R × G` scoring ledger & live plain-English Verify Logic override + SHA-256 export |
-| `4:35` | 6-case blind held-out benchmark, precision-vs-cost tradeoff, and law-firm scale path |
+*(Local copy also bundled in [docs/walkthrough.mp4](docs/walkthrough.mp4).)*
 
 ---
 
-## One-Command Start & Zero-Key Vercel Deployment
+## One-Command Start & How to Use
 
 ```bash
 ./run.sh
 ```
 
-Works from any directory: checks for Node.js (`>= 20.9`) and `npm` (installing Node 22 LTS automatically in user-space if missing), installs dependencies, rebuilds `.next` only when source changed, picks a free port starting at `3000`, and starts Next.js. *(If Node.js and `npm` are already installed, `npm start` also works.)*
+Works from any directory, first try: checks for Node.js (`>= 20.9`) and `npm` (installing Node 22 LTS automatically in user-space if missing), installs dependencies (`npm ci`), rebuilds `.next` only when `src/` changed, picks a free port starting at `3000`, and starts Next.js.
 
-- **Works Live on Vercel with Zero API Keys:** Deploy directly to Vercel with no environment variables. All **6 curated cases** ([src/data/samples.json](src/data/samples.json)) — **Marcus Webb** (assignment benchmark), **Elena Torres** (tolerance demo), **Dr. Aris Thorne** (med-mal, court-reporter citations), **Victor Halvorsen** (insider trading), **Priya Nair** (trade secret), and **Officer Ray Castellano** (civil rights) — run immediately through the live deterministic engine.
-- **Live Analysis on Any Custom Transcript:** Click **API Key** in the top bar to paste a session-only key (held strictly in browser memory — never written to disk or `localStorage`, and isolated per session key in serverless memory), or set `ANTHROPIC_API_KEY` (default priority), `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY` in `.env.local`.
+### `npm` Commands 
+```bash
+npm run start               # auto-installs deps if missing, builds if needed, picks a free port, and starts
+npm run dev                 # hot-reload development server
+npm run check               # typecheck + 29 unit/firewall tests + offline benchmark + production build
+npm test                    # run Vitest suite offline
+npm run benchmark           # verify sample suite integrity + zero-circularity + blind suite schema
+npm run benchmark -- --live # run 6-case blind live benchmark using your configured API key
+```
+
+
+### Using the Workspace
+1. **Instant Offline Sample Mode:** Open the printed URL (default `http://localhost:3000`), or visit the live Vercel deployment with zero environment variables configured. All **6 curated cases** ([src/data/samples.json](src/data/samples.json)) run immediately through the live deterministic engine: **Marcus Webb** (assignment benchmark), **Elena Torres** (tolerance demo), **Dr. Aris Thorne** (med-mal, court-reporter citations), **Victor Halvorsen** (insider trading), **Priya Nair** (trade secret), and **Officer Ray Castellano** (civil rights).
+2. **Inspect & Verify Findings:** Click any quote card to jump to and highlight both verbatim passages in the source depositions on the left. Open **Score breakdown** to audit `D × C × R × G` and the exact flip point, **Cross-exam** for a grounded impeachment question, or **Verify logic** to correct a reading and recompute in `<2ms` in browser.
+3. **Run Custom Transcripts Live:** Click **Edit / Upload** to paste or upload `.txt` transcripts, then click **API Key** in the top bar to paste a session-only key (held strictly in browser memory, never written to disk or `localStorage`, and isolated per session key in serverless memory), or set `ANTHROPIC_API_KEY` (default priority), `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY` in `.env.local`.
+4. **Export:** Pin priority findings and use **Export & Tools** to copy a Markdown report, download `.md`, or print/save to PDF with SHA-256 transcript fingerprints.
 
 ---
 
@@ -64,7 +69,7 @@ Every penalty in `D × C × R × G` uses **two doubt sizes** (`×0.9` small doub
 
 ## Blind Live Benchmark
 
-Tested blind on **6 unseen cases** in [benchmarks/blind-suite.json](benchmarks/blind-suite.json) (criminal alibi, commercial wire fraud, ER triage delay, OSHA safety guard, lidar recall, and a **consistent-witness control** with 0 real contradictions) using `gemini-2.5-flash` in fast 2-round-trip mode (~3 calls / 3–11s per cold case):
+Tested blind on **6 unseen cases** in [benchmarks/blind-suite.json](benchmarks/blind-suite.json) (criminal alibi, commercial wire fraud, ER triage delay, OSHA safety guard, lidar recall, and a **consistent-witness control** with 0 real contradictions) using `gemini-2.5-flash` in fast 2-round-trip mode (~3 calls / 3-11s per cold case):
 
 | Metric | Blind Held-Out Result (`gemini-2.5-flash`) |
 |---|---|
@@ -75,13 +80,6 @@ Tested blind on **6 unseen cases** in [benchmarks/blind-suite.json](benchmarks/b
 | Direct vs. Inferential exact type match | **63% (5 / 8)** |
 
 > **Honest note on misses:** On the blind run, 2 missed contradictions (`04-triage-delay`, `06-sensor-recall`) came from single-pass extraction variability on `gemini-2.5-flash`, and 3 `DIRECT` vs. `INFERENTIAL` disagreements were 1-step boundary calls (e.g., classifying `"stayed at loading dock all night"` vs. `"drove van to 5th St"` as a `world` premise instead of `lexical`). Every single look-alike tolerance (`9:00` vs `9:07`, `25` vs `24`, `60 mph` vs `62 mph`) was suppressed cleanly with zero control false alarms.
-
-Run benchmarks and checks yourself:
-```bash
-npm run check               # typecheck + 29 tests + offline benchmark + production build
-npm run benchmark           # offline sample integrity + zero-circularity + blind suite validation
-npm run benchmark -- --live # live blind benchmark using your configured API key
-```
 
 ---
 
@@ -117,5 +115,5 @@ npm run benchmark -- --live # live blind benchmark using your configured API key
 
 ## Lawyer-Ready UX Highlights
 - **True 50/50 Full-Viewport Split:** Full-height source transcripts on the left with `page:line` citations, objection stripping, and click-to-highlight pulse beside independently scrollable findings on the right.
-- **Plain-English Verify Logic (`<2ms` Recompute):** Inspect how each deposition was read, flip a misread `Yes`/`No` answer, or switch between *"Word meaning alone"* and *"Requires a real-world assumption"* in browser — every attorney edit logs into the exported report and resets in one click.
+- **Plain-English Verify Logic (`<2ms` Recompute):** Inspect how each deposition was read, flip a misread `Yes`/`No` answer, or switch between *"Word meaning alone"* and *"Requires a real-world assumption"* in browser. Every attorney edit logs into the exported report and resets in one click.
 - **Trial Prep Controls:** Deterministic **Suggested Cross-Examination Questions**, **Pin / Hide counsel triage**, **Stale-Transcript warning**, **tab-scoped reload persistence (`sessionStorage`)**, live SSE stage progress with **Cancel**, and Markdown/PDF report export with SHA-256 provenance.
