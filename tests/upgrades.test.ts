@@ -151,6 +151,6 @@ describe("Smoke-vs-Scope guard & instant client recomputation", () => {
     const memo = buildImpeachmentMemo(flipped, ["Flipped ENTAILS arrow between E1 and L1"]);
     expect(memo).toContain("Attorney Logic Overrides");
     expect(memo).toContain("aaaa1111bbbb2222");
-    expect(memo).toContain("v1.1.0");
+    expect(memo).toContain("v1.2.0");
   });
 });

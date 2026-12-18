@@ -109,7 +109,18 @@ Following a full production readiness audit (1M+ queries/day + courtroom liberty
 
 ---
 
-## Phase 5 — Enterprise Scale Roadmap (1M+ Queries/Day, Deliberately Deferred from v1)
+## Phase 5 — Benchmarking Against Reference Submissions & v1.2 Synthesis (Current)
+
+After benchmarking our v1.1 system against two peer architectures (a strict zero-circularity heuristic firewall approach and a 2-call blind-evaluated approach), we adopted the highest-leverage practical patterns from both **without compromising our QUD + Natural Logic + `D × C × R × G` foundation**:
+
+1. **Fast 2-Round-Trip Pipeline (3× faster & cheaper):** Reduced single-provider live runs from 6–7 calls to **3 calls across 2 round-trips** (2 parallel blind extractions → 1 answer-blind alignment; 2 calls when Deposition I hits cache), with map-reduce chunking (`>6,000` words / `>18` turns) and automatic `429/529` exponential backoff. When a second distinct provider key is present, dual-pass + smoke cross-checking activates automatically.
+2. **Hard-Rule Firewall Tests (`tests/firewall.test.ts` + `stripForbiddenScoreKeys`):** Added recursive stripping of any `confidence`/`score`/`severity`/`probability` keys prior to Zod validation, plus an automated test asserting zero LLM/network imports across every file in `src/lib/engine/`.
+3. **Blind Held-Out Evaluation Harness (`eval/cases-heldout/` + `scripts/eval.ts`):** Added 6 unseen held-out cases — including a **Consistent-Witness Control Case** — and ran them blind against `gemini-2.5-flash` (**100% false-positive suppression 7/7**, **0 control false alarms**, **89% precision**, **80% recall**, **~4–10s per cold case**).
+4. **In-App Session-Only API Settings + Cancel Abort + Counsel Triage:** Added `ApiKeyDialog` (Anthropic/Gemini/OpenAI/OpenRouter, memory-only), end-to-end `AbortController` cancellation stopping paid upstream `fetch()` calls, `sessionStorage` reload persistence, stale-transcript warnings, deterministic suggested cross-examination questions, `Pin`/`Hide` triage, and free-port probing in `scripts/start.mjs` + `./run.sh`.
+
+---
+
+## Phase 6 — Enterprise Scale Roadmap (1M+ Queries/Day, Deliberately Deferred from v1)
 
 When scaling beyond a single-node deployment to AmLaw 100 / criminal-litigation workloads:
 1. **Tiered Model Cascade:** Self-hosted, grammar-constrained fine-tuned 8B–14B extractors (vLLM) for 90% of turns, escalating only dual-pass disagreements to frontier models (20×–40× cost reduction).

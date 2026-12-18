@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { SAMPLE_CASES } from "../src/data/samples";
 import { runEngine } from "../src/lib/engine";
-import { SAMPLE_CASES } from "../src/lib/fixtures";
 
 const META = {
   mode: "replay" as const,

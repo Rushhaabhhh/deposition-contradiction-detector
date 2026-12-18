@@ -1,0 +1,162 @@
+{
+  "version": "1.0",
+  "description": "Unseen blind deposition cases including a consistent-witness control",
+  "cases": [
+    {
+      "id": "01-consistent-control",
+      "title": "Consistent Witness Control - Warehouse Inventory Audit",
+      "control": true,
+      "earlier": "Deposition of Arthur Bennett - March 5, 2024\n\nQ: What time did you unlock the main warehouse gate on February 2nd?\nA: Around 9:00 am.\n\nQ: How many crates of ceramic tile did you count in Bay 3?\nA: About 25 crates.\n\nQ: Did you sign the receiving manifest before lunch?\nA: Yes, I signed the manifest at the front desk.\n\nQ: Did you notice any water damage on the south wall?\nA: No, the south wall was completely dry.",
+      "later": "Deposition of Arthur Bennett - September 10, 2024\n\nQ: Security badge logs show you opened the main gate at 9:07 am on February 2nd. Correct?\nA: Yes, 9:07 am sounds right.\n\nQ: The scanner tally shows 24 crates of ceramic tile in Bay 3. Does that match?\nA: Yes, 24 crates.\n\nQ: Did you sign the receiving manifest that morning?\nA: Yes, I signed it at the front desk before lunch.\n\nQ: Was there any water damage along the south wall?\nA: No, the south wall was dry.",
+      "expected": [
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 1,
+          "t2Turn": 1,
+          "why": "Around 9:00 am vs 9:07 am is within pragmatic halo tolerance."
+        },
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 2,
+          "t2Turn": 2,
+          "why": "About 25 crates vs 24 crates is within granularity tolerance."
+        }
+      ]
+    },
+    {
+      "id": "02-nightshift-delivery",
+      "title": "Nightshift Delivery Alibi (Criminal)",
+      "control": false,
+      "earlier": "Deposition of Carlos Mendez - January 14, 2024\n\nQ: On the night of November 8th, did you leave the loading dock at any point after 9:00 pm?\nA: No, never. I stayed at the loading dock all night until my shift ended.\n\nQ: Was your work phone turned off between 10:00 pm and midnight?\nA: Yes, my work phone was completely powered off from 10:00 pm until midnight.\n\nQ: What time did the last freight truck depart?\nA: Around 10:00 pm.",
+      "later": "Deposition of Carlos Mendez - August 19, 2024\n\nQ: GPS logs show your delivery van parked on 5th Street at 11:15 pm on November 8th. Did you leave the loading dock?\nA: Yes, I drove the van over to 5th Street around 11:15 pm to drop off a spare key.\n\nQ: Carrier logs show a 4-minute voice call from your work phone to dispatch at 11:30 pm. Did you make that call?\nA: Yes, I called the dispatcher from my work phone at 11:30 pm.\n\nQ: Gate records show the last freight truck left at 10:08 pm. Correct?\nA: Yes, 10:08 pm.",
+      "expected": [
+        {
+          "type": "DIRECT",
+          "t1Turn": 1,
+          "t2Turn": 1,
+          "why": "Stayed at loading dock all night vs drove van to 5th Street at 11:15 pm."
+        },
+        {
+          "type": "INFERENTIAL",
+          "t1Turn": 2,
+          "t2Turn": 2,
+          "why": "Phone powered off 10 pm to midnight excludes making a voice call from it at 11:30 pm."
+        },
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 3,
+          "t2Turn": 3,
+          "why": "Around 10:00 pm vs 10:08 pm is within pragmatic halo tolerance."
+        }
+      ]
+    },
+    {
+      "id": "03-lease-wire-fraud",
+      "title": "Commercial Lease Finder's Fee (Contract Fraud)",
+      "control": false,
+      "earlier": "Deposition of Rachel Sterling - February 8, 2024\n\nQ: Did your company pay any commission or finder's fee to an outside broker on the Harbor Tower lease?\nA: No, never. Zero commission or finder's fee was paid to any outside broker.\n\nQ: Were you physically in Austin signing the lease at 10:00 am on June 4th?\nA: Yes, I signed the lease in person in our Austin office at 10:00 am.\n\nQ: What was the approximate security deposit wired to the landlord?\nA: Roughly 100 thousand dollars.",
+      "later": "Deposition of Rachel Sterling - October 2, 2024\n\nQ: Bank statements show a 45 thousand dollar payment to Apex Commercial Brokerage for the Harbor Tower lease. Did you pay that fee?\nA: Yes, we paid a finder's fee to Apex Commercial Brokerage for introducing the landlord.\n\nQ: Airline records show you boarded a flight in Boston at 9:45 am on June 4th. Were you in Boston that morning?\nA: Yes, I was flying out of Boston at 9:45 am on June 4th.\n\nQ: Wire records show a deposit of 102 thousand dollars. Sound right?\nA: Yes, 102 thousand dollars.",
+      "expected": [
+        {
+          "type": "DIRECT",
+          "t1Turn": 1,
+          "t2Turn": 1,
+          "why": "Zero outside broker fee vs paid finder's fee to Apex Commercial Brokerage."
+        },
+        {
+          "type": "INFERENTIAL",
+          "t1Turn": 2,
+          "t2Turn": 2,
+          "why": "Boarding a flight in Boston at 9:45 am physically excludes signing in person in Austin at 10:00 am."
+        },
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 3,
+          "t2Turn": 3,
+          "why": "Roughly 100k vs 102k is within quantity tolerance."
+        }
+      ]
+    },
+    {
+      "id": "04-triage-delay",
+      "title": "Emergency Room Triage Delay (Medical Malpractice)",
+      "control": false,
+      "earlier": "Deposition of Nurse Helen Park - March 12, 2024\n\nQ: Did you order an EKG for the patient immediately upon arrival at 7:00 pm?\nA: Yes, I ordered a STAT EKG immediately when he walked in.\n\nQ: Did the patient complain of any chest pain or tightness during triage?\nA: No, he denied any chest discomfort whatsoever.\n\nQ: What time did the patient check in at the ER desk?\nA: Around 7:00 pm.",
+      "later": "Deposition of Nurse Helen Park - September 25, 2024\n\nQ: Electronic chart timestamps show no EKG order until 9:10 pm. Did you order an EKG immediately upon arrival?\nA: No, we did not order an EKG until two hours after he arrived.\n\nQ: Your own triage note at 7:12 pm reads 'substernal chest tightness, 6/10.' Did he report chest tightness?\nA: Yes, he reported chest tightness during triage.\n\nQ: Registration logs show check-in at 7:08 pm. Correct?\nA: Yes, 7:08 pm.",
+      "expected": [
+        {
+          "type": "DIRECT",
+          "t1Turn": 1,
+          "t2Turn": 1,
+          "why": "Ordered STAT EKG immediately vs did not order EKG until two hours later."
+        },
+        {
+          "type": "DIRECT",
+          "t1Turn": 2,
+          "t2Turn": 2,
+          "why": "Denied any chest discomfort vs reported chest tightness during triage."
+        },
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 3,
+          "t2Turn": 3,
+          "why": "Around 7:00 pm vs 7:08 pm is within pragmatic halo tolerance."
+        }
+      ]
+    },
+    {
+      "id": "05-osha-safety-guard",
+      "title": "Press Brake Safety Guard (OSHA / Workplace Injury)",
+      "control": false,
+      "earlier": "Deposition of Frank Alvarez - April 1, 2024\n\nQ: Was the protective light-curtain guard installed and active on Press #4 on October 15th?\nA: Yes, the light-curtain guard was installed and active all week.\n\nQ: Had any operator reported a malfunction on Press #4 before October 15th?\nA: No, never. Nobody reported any issue with Press #4 before the accident.\n\nQ: How many machine operators worked the day shift?\nA: About 12 operators.",
+      "later": "Deposition of Frank Alvarez - November 4, 2024\n\nQ: Maintenance logs show the light-curtain guard on Press #4 was bypassed and removed on October 12th. Was it active on October 15th?\nA: No, the guard had been removed for parts and was not active on October 15th.\n\nQ: Work order WO-319 signed by you on October 10th notes 'Press #4 foot pedal sticking.' Did you file that work order?\nA: Yes, I filed a repair ticket on October 10th for a sticking foot pedal on Press #4.\n\nQ: Shift rosters show 11 operators on the day shift. Sound right?\nA: Yes, 11 operators.",
+      "expected": [
+        {
+          "type": "DIRECT",
+          "t1Turn": 1,
+          "t2Turn": 1,
+          "why": "Guard installed and active all week vs removed and not active on Oct 15."
+        },
+        {
+          "type": "INFERENTIAL",
+          "t1Turn": 2,
+          "t2Turn": 2,
+          "why": "Nobody reported any issue with Press #4 vs witness filed repair ticket Oct 10 for sticking pedal."
+        },
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 3,
+          "t2Turn": 3,
+          "why": "About 12 operators vs 11 operators is within quantity tolerance."
+        }
+      ]
+    },
+    {
+      "id": "06-sensor-recall",
+      "title": "Autonomous Lidar Sensor Recall (Product Liability)",
+      "control": false,
+      "earlier": "Deposition of Dr. Liam Okafor - February 20, 2024\n\nQ: Before shipping Firmware 3.2, did the lidar unit ever experience frame drops during wet-weather testing?\nA: No, never. Zero frame drops occurred during wet-weather testing.\n\nQ: Did you sign off on the Firmware 3.2 release without any open safety exceptions?\nA: Yes, I signed off on Firmware 3.2 with zero open exceptions.\n\nQ: What was the highway test speed during the braking trial?\nA: Around 60 miles per hour.",
+      "later": "Deposition of Dr. Liam Okafor - October 8, 2024\n\nQ: QA report QA-902 shows a 14 percent lidar frame-drop rate in light rain tests prior to release. Did frame drops occur?\nA: Yes, the lidar dropped 14 percent of frames during light rain tests before release.\n\nQ: Your release memo states 'approved subject to rain-filter patch.' Did you sign off with an open exception?\nA: Yes, my sign-off had an open exception requiring a rain-filter patch before highway deployment.\n\nQ: Telemetry logs show an average test speed of 62 miles per hour. Correct?\nA: Yes, 62 miles per hour.",
+      "expected": [
+        {
+          "type": "DIRECT",
+          "t1Turn": 1,
+          "t2Turn": 1,
+          "why": "Zero frame drops in wet weather vs 14% frame drops in light rain before release."
+        },
+        {
+          "type": "DIRECT",
+          "t1Turn": 2,
+          "t2Turn": 2,
+          "why": "Signed off with zero open exceptions vs sign-off had an open exception."
+        },
+        {
+          "type": "FALSE_POSITIVE",
+          "t1Turn": 3,
+          "t2Turn": 3,
+          "why": "Around 60 mph vs 62 mph is within quantity tolerance."
+        }
+      ]
+    }
+  ]
+}
