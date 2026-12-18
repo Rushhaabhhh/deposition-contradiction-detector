@@ -6,7 +6,7 @@ A litigation-grade deposition contradiction detector that compares two sworn tra
 
 ---
 
-## Walkthrough Video (6 min · 1080p · Voiceover + Subtitles)
+## Walkthrough Video
 
 **[▶ Watch the full code, architecture, and live demo walkthrough (`docs/walkthrough.mp4`)](docs/walkthrough.mp4)**
 
@@ -119,7 +119,3 @@ npm run benchmark -- --live # live blind benchmark using your configured API key
 - **True 50/50 Full-Viewport Split:** Full-height source transcripts on the left with `page:line` citations, objection stripping, and click-to-highlight pulse beside independently scrollable findings on the right.
 - **Plain-English Verify Logic (`<2ms` Recompute):** Inspect how each deposition was read, flip a misread `Yes`/`No` answer, or switch between *"Word meaning alone"* and *"Requires a real-world assumption"* in browser — every attorney edit logs into the exported report and resets in one click.
 - **Trial Prep Controls:** Deterministic **Suggested Cross-Examination Questions**, **Pin / Hide counsel triage**, **Stale-Transcript warning**, **tab-scoped reload persistence (`sessionStorage`)**, live SSE stage progress with **Cancel**, and Markdown/PDF report export with SHA-256 provenance.
-
----
-
-> *Decision support only — not legal advice. Verify all citations against the certified court reporter transcript before use in court.*
