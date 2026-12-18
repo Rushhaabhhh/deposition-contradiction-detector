@@ -14,8 +14,8 @@ export default function HomePage() {
   const initialResult = runEngine(webb.earlier, webb.later, webb.outputs, {
     mode: "replay",
     replayNote: providers.length
-      ? `Reference replay for “${webb.title}” (toggle Force live re-extraction to run with ${providers[0].label}).`
-      : `Reference replay for “${webb.title}” — LLM outputs are recorded; every verdict and confidence score is computed live by the deterministic engine.`,
+      ? `Initial sample view — live AI (${providers[0].label}) runs automatically whenever you analyze or switch cases.`
+      : `Sample Mode for “${webb.title}” — every verdict and score is computed live by the deterministic engine.`,
     providers: [webb.recordedWith],
     llmCalls: 0,
     durationMs: 1,

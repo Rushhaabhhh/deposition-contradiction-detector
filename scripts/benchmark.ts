@@ -100,7 +100,7 @@ async function run() {
   const rows: string[] = [];
 
   for (const c of suite.cases) {
-    const res = await analyzeTranscripts(c.earlier, c.later, { preferLive: true });
+    const res = await analyzeTranscripts(c.earlier, c.later);
     const active = res.issues.flatMap((i) =>
       i.findings.map((f) => ({
         type: f.type!,

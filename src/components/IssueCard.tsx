@@ -237,18 +237,21 @@ function FindingDetail({
         </div>
       )}
 
-      {/* Expandable Logic Inspector / Override */}
+      {/* Simplified Logic Verification Drawer (plain English, no engine jargon) */}
       {drawer === "logic" && onOverride && (
         <div className="mt-3.5 rounded-xl border border-[#eceae4] bg-[#fbfaf8] p-4 text-xs space-y-3 animate-fade-up">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {[cE, cL].map((c) => (
+            {[
+              { claim: cE, label: earlier.shortLabel },
+              { claim: cL, label: later.shortLabel },
+            ].map(({ claim: c, label }) => (
               <div key={c.id} className="rounded-lg bg-white border border-[#eceae4] p-3">
-                <div className="font-mono text-[11px] text-slate-400">{c.id} · {c.answerType}</div>
+                <div className="text-[11px] font-semibold text-slate-400">{label}</div>
                 <p className="mt-1 text-[13px] text-slate-800 leading-relaxed">{c.qud}</p>
                 {c.answerType === "polar" && c.answer && (
                   <div className="mt-2.5 flex items-center justify-between">
-                    <span className="font-mono text-xs text-slate-500">
-                      Answer: <strong className="text-slate-900">{c.answer}</strong>
+                    <span className="text-xs text-slate-500">
+                      Read as: <strong className="text-slate-900 uppercase">{c.answer}</strong>
                     </span>
                     <button
                       type="button"
@@ -258,12 +261,12 @@ function FindingDetail({
                           claimId: c.id,
                           earlierId: cE.id,
                           laterId: cL.id,
-                          description: `Flipped ${c.id} polarity from "${c.answer}" to "${c.answer === "yes" ? "no" : "yes"}"`,
+                          description: `Changed ${label} reading from ${c.answer?.toUpperCase()} to ${c.answer === "yes" ? "NO" : "YES"}`,
                         })
                       }
                       className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
                     >
-                      Flip to {c.answer === "yes" ? "no" : "yes"}
+                      Flip to {c.answer === "yes" ? "No" : "Yes"}
                     </button>
                   </div>
                 )}
@@ -272,41 +275,31 @@ function FindingDetail({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#efede7]">
-            <span className="font-mono text-xs text-slate-600">
-              {finding.relation.kind} ({finding.relation.basis} · {finding.relation.strength})
+            <span className="text-xs text-slate-600">
+              Basis:{" "}
+              <strong className="text-slate-900">
+                {finding.relation.basis === "lexical" ? "Word meaning alone" : "Requires a real-world assumption"}
+              </strong>
             </span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  onOverride({
-                    type: "flip_basis",
-                    earlierId: cE.id,
-                    laterId: cL.id,
-                    description: `Switched relation basis (${cE.id}↔${cL.id}) to ${finding.relation.basis === "lexical" ? "world" : "lexical"}`,
-                  })
-                }
-                className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-              >
-                Switch to {finding.relation.basis === "lexical" ? "world" : "lexical"}
-              </button>
-              {(finding.relation.kind === "ENTAILS" || finding.relation.kind === "ORDER") && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOverride({
-                      type: "flip_direction",
-                      earlierId: cE.id,
-                      laterId: cL.id,
-                      description: `Reversed ${finding.relation.kind} arrow between ${cE.id} and ${cL.id}`,
-                    })
-                  }
-                  className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  Flip arrow
-                </button>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={() =>
+                onOverride({
+                  type: "flip_basis",
+                  earlierId: cE.id,
+                  laterId: cL.id,
+                  description:
+                    finding.relation.basis === "lexical"
+                      ? `Marked “${earlier.shortLabel} vs ${later.shortLabel}” as requiring an assumption`
+                      : `Marked “${earlier.shortLabel} vs ${later.shortLabel}” as direct word meaning`,
+                })
+              }
+              className="rounded-md border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            >
+              {finding.relation.basis === "lexical"
+                ? "Treat as requiring an assumption"
+                : "Treat as direct word meaning"}
+            </button>
           </div>
         </div>
       )}

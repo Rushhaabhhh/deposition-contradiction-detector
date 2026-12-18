@@ -13,6 +13,7 @@ const memExtractions = new Map<string, Extraction>();
 const MAX_MEM_ENTRIES = 100;
 
 function diskEnabled(): boolean {
+  if (process.env.VERCEL === "1") return false;
   return process.env.DISABLE_DISK_CACHE?.toLowerCase() !== "true";
 }
 

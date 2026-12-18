@@ -52,10 +52,15 @@ export function DismissedPanel({ result, onHighlight }: DismissedPanelProps) {
             tabIndex={0}
             className="rounded-xl border border-[#e7e5df] bg-white p-5 transition-all duration-150 hover:border-slate-300 cursor-pointer"
           >
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-700">
-                {d.reason ? REASON_LABEL[d.reason] : "False positive"}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center rounded-md bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 ring-1 ring-slate-300/70">
+                  FALSE POSITIVE
+                </span>
+                <span className="text-xs font-semibold text-slate-600">
+                  {d.reason ? REASON_LABEL[d.reason] : "Dismissed"}
+                </span>
+              </div>
               <span className="font-mono text-xs text-slate-400">{d.reason}</span>
             </div>
 

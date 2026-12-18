@@ -3,6 +3,10 @@ import { z } from "zod";
 import { analyzeTranscripts, NeedsApiKeyError } from "@/lib/llm/pipeline";
 import type { ProviderId, SessionKeyOverride } from "@/lib/llm/providers";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
 const MAX_CHARS = 250_000;
 
 const BodySchema = z.object({
@@ -14,7 +18,6 @@ const BodySchema = z.object({
     .string()
     .min(10, "Later transcript is required.")
     .max(MAX_CHARS, "Later transcript exceeds 250k character limit."),
-  preferLive: z.boolean().optional(),
   thorough: z.boolean().optional(),
 });
 
@@ -50,7 +53,6 @@ export async function POST(req: Request) {
   if (!wantsStream) {
     try {
       const result = await analyzeTranscripts(body.earlier, body.later, {
-        preferLive: body.preferLive ?? false,
         thorough: body.thorough ?? false,
         sessionKey,
         signal: req.signal,
@@ -83,7 +85,6 @@ export async function POST(req: Request) {
       };
       try {
         const result = await analyzeTranscripts(body.earlier, body.later, {
-          preferLive: body.preferLive ?? false,
           thorough: body.thorough ?? false,
           sessionKey,
           signal: req.signal,

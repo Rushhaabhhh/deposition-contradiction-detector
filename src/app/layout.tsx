@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Deposition Contradiction Detector — Impeachment Brief",
+  title: "Deposition Contradiction Detector",
   description:
-    "Separates direct and inferential contradictions across witness depositions with deterministic, auditable confidence scoring.",
+    "Separates direct, inferential, and false-positive contradictions across witness depositions with deterministic, auditable confidence scoring.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

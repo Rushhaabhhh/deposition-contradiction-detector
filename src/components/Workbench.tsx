@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
-  BookOpen,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -17,9 +16,8 @@ import {
   RotateCcw,
   Scale,
   Upload,
-  X,
 } from "lucide-react";
-import { BANDS, REAL_DOUBT, recomputeResult, SMALL_DOUBT } from "@/lib/engine";
+import { recomputeResult } from "@/lib/engine";
 import type { AnalysisResult } from "@/lib/engine/types";
 import { buildImpeachmentMemo } from "@/lib/exportMemo";
 import type { SessionKeyOverride } from "@/lib/llm/providers";
@@ -63,13 +61,12 @@ export function Workbench({
   const [overrides, setOverrides] = useState<string[]>([]);
   const [activeView, setActiveView] = useState<ViewId>("brief");
   const [typeFilter, setTypeFilter] = useState<"ALL" | "DIRECT" | "INFERENTIAL">("ALL");
-  const [preferLive, setPreferLive] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [progressMsg, setProgressMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [needsApiKey, setNeedsApiKey] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
-  const [showMethod, setShowMethod] = useState<boolean>(false);
   const [apiModalOpen, setApiModalOpen] = useState<boolean>(false);
   const [sessionKey, setSessionKey] = useState<SessionKeyOverride | null>(null);
   const [pinnedIds, setPinnedIds] = useState<string[]>([]);
@@ -120,7 +117,7 @@ export function Workbench({
     setProgressMsg(null);
   }
 
-  async function runAnalysis(eText = earlierText, lText = laterText, live = preferLive) {
+  async function runAnalysis(eText = earlierText, lText = laterText) {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -128,6 +125,7 @@ export function Workbench({
     setLoading(true);
     setProgressMsg("Parsing depositions…");
     setError(null);
+    setNeedsApiKey(false);
     setHighlights({ earlier: null, later: null });
 
     const headers: Record<string, string> = {
@@ -166,13 +164,14 @@ export function Workbench({
         method: "POST",
         headers,
         signal: controller.signal,
-        body: JSON.stringify({ earlier: eText, later: lText, preferLive: live || Boolean(sessionKey) }),
+        body: JSON.stringify({ earlier: eText, later: lText }),
       });
 
       const contentType = res.headers.get("content-type") ?? "";
       if (!contentType.includes("text/event-stream")) {
         const data = await res.json();
         if (!res.ok) {
+          if (data.code === "NEEDS_API_KEY") setNeedsApiKey(true);
           setError(data.error ?? "Analysis failed.");
           return;
         }
@@ -200,6 +199,7 @@ export function Workbench({
           if (event === "progress") {
             setProgressMsg(payload.detail ?? payload.stage);
           } else if (event === "error") {
+            if (payload.code === "NEEDS_API_KEY") setNeedsApiKey(true);
             setError(payload.error ?? "Analysis failed.");
           } else if (event === "result") {
             applyResult(payload as AnalysisResult);
@@ -267,7 +267,7 @@ export function Workbench({
     if (found) {
       setEarlierText(found.earlier);
       setLaterText(found.later);
-      void runAnalysis(found.earlier, found.later, preferLive);
+      void runAnalysis(found.earlier, found.later);
     }
   }
 
@@ -420,77 +420,11 @@ export function Workbench({
                     <Printer className="h-4 w-4 text-slate-400" />
                     Print / Save PDF
                   </button>
-
-                  <div className="my-1 border-t border-[#f1efe9]" />
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowMethod((v) => !v);
-                      setMenuOpen(false);
-                    }}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 hover:bg-[#f8f7f4]"
-                  >
-                    <BookOpen className="h-4 w-4 text-slate-400" />
-                    {showMethod ? "Hide" : "How scoring works"}
-                  </button>
-
-                  {hasApiKey && (
-                    <label className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-[#f8f7f4] cursor-pointer">
-                      <span>Force live AI ({providerLabels[0].split(" ")[0]})</span>
-                      <input
-                        type="checkbox"
-                        checked={preferLive}
-                        onChange={(e) => setPreferLive(e.target.checked)}
-                        className="rounded border-slate-300"
-                      />
-                    </label>
-                  )}
                 </div>
               )}
             </div>
           </div>
         </div>
-
-        {/* Optional Scoring Guide Drawer */}
-        {showMethod && (
-          <div className="border-t border-[#eceae4] bg-[#fbfaf8] px-5 py-4 sm:px-7 animate-fade-up">
-            <div className="mx-auto max-w-[1640px] flex items-start justify-between gap-6">
-              <div className="grid grid-cols-1 gap-5 text-[13.5px] text-slate-600 md:grid-cols-3">
-                <div>
-                  <p className="font-semibold text-slate-900 mb-1">Type = Provenance</p>
-                  <p className="leading-relaxed">
-                    <strong className="text-rose-800">Direct</strong> follows from word meaning alone.{" "}
-                    <strong className="text-amber-800">Inferential</strong> needs a world premise or faces a record-anchored explanation.{" "}
-                    <strong>Filtered</strong> items are compatible under halos or scope.
-                  </p>
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900 mb-1">Deterministic Score (D × C × R × G)</p>
-                  <p className="leading-relaxed">
-                    Zero LLM numbers. Small doubt = <code className="font-mono text-xs">×{SMALL_DOUBT}</code>, real doubt ={" "}
-                    <code className="font-mono text-xs">×{REAL_DOUBT}</code>. Bands: High ≥ {BANDS.high}, Medium {BANDS.medium}–{BANDS.high - 1}, Low &lt; {BANDS.medium}.
-                  </p>
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900 mb-1">Pragmatic Halos</p>
-                  <p className="leading-relaxed">
-                    Halo = ½ stated granularity (hour ±30m, half-hour ±15m, 5-min ±2.5m). Residual{" "}
-                    <code className="font-mono text-xs">R = 1 − (h₁+h₂)/gap</code>; if R ≤ 0, filtered out as normal imprecision.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowMethod(false)}
-                className="text-slate-400 hover:text-slate-700"
-                aria-label="Close scoring guide"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        )}
       </header>
 
       {/* Main 50/50 Full-Viewport Split Workspace */}
@@ -573,7 +507,7 @@ export function Workbench({
                 <button
                   type="button"
                   disabled={loading}
-                  onClick={() => void runAnalysis(earlierText, laterText, preferLive)}
+                  onClick={() => void runAnalysis(earlierText, laterText)}
                   className="flex shrink-0 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50 transition-colors"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
@@ -623,7 +557,7 @@ export function Workbench({
                 <span>Transcripts have been edited — findings below reflect the previous version.</span>
                 <button
                   type="button"
-                  onClick={() => void runAnalysis(earlierText, laterText, preferLive)}
+                  onClick={() => void runAnalysis(earlierText, laterText)}
                   className="shrink-0 rounded-md bg-slate-900 px-3 py-1 font-semibold text-white hover:bg-slate-800"
                 >
                   Re-analyze
@@ -632,9 +566,20 @@ export function Workbench({
             )}
 
             {error && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3.5 text-sm text-rose-900 animate-fade-up">
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-700 mt-0.5" />
-                <p>{error}</p>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3.5 text-sm text-rose-900 animate-fade-up">
+                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-700 mt-0.5" />
+                  <p>{error}</p>
+                </div>
+                {needsApiKey && (
+                  <button
+                    type="button"
+                    onClick={() => setApiModalOpen(true)}
+                    className="shrink-0 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
+                  >
+                    Add API Key
+                  </button>
+                )}
               </div>
             )}
 
@@ -649,7 +594,7 @@ export function Workbench({
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-sm">
+              <div className="flex flex-wrap items-center gap-4 text-sm">
                 <span className="inline-flex items-center gap-2 font-semibold text-rose-800">
                   <span className="h-2 w-2 rounded-full bg-rose-700" />
                   {result.counts.direct} Direct
@@ -658,12 +603,21 @@ export function Workbench({
                   <span className="h-2 w-2 rounded-full bg-amber-600" />
                   {result.counts.inferential} Inferential
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveView("dismissed")}
+                  className="inline-flex items-center gap-2 font-medium text-slate-500 hover:text-slate-900 transition-colors"
+                  title="Kept out of your primary brief — click to audit why each was dismissed"
+                >
+                  <span className="h-2 w-2 rounded-full bg-slate-400" />
+                  {result.counts.dismissed} False {result.counts.dismissed === 1 ? "Positive" : "Positives"}
+                </button>
               </div>
             </div>
 
             {/* Clean Navigation & Filter Row */}
             <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-              <div className="inline-flex items-center gap-1 rounded-lg bg-[#efede7]/80 p-1 text-[13px]">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[#efede7]/80 p-1 text-[13px]">
                 {(
                   [
                     ["ALL", `All (${result.issues.length})`],
@@ -690,12 +644,22 @@ export function Workbench({
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  onClick={() => setActiveView("dismissed")}
+                  className={`rounded-md px-3.5 py-1.5 font-medium transition-all ${
+                    activeView === "dismissed"
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-500 hover:text-slate-900"
+                  }`}
+                >
+                  False Positives ({result.counts.dismissed})
+                </button>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 text-[13px]">
                 {(
                   [
-                    ["dismissed", `Filtered (${result.counts.dismissed})`],
                     ["timeline", "Timeline"],
                     ["coverage", "Coverage"],
                   ] as [ViewId, string][]

@@ -45,9 +45,8 @@ export class NeedsApiKeyError extends Error {
 }
 
 export interface AnalyzeOptions {
-  preferLive?: boolean;
   sessionKey?: SessionKeyOverride | null;
-  /** Optional thorough mode (runs dual-pass + smoke cross-check even with 1 provider). Default: fast 2-round-trip mode! */
+  /** Optional thorough mode (runs dual-pass + smoke cross-check even with 1 provider). Default: fast 2-round-trip mode. */
   thorough?: boolean;
   signal?: AbortSignal;
   onProgress?: (stage: string, detail: string) => void;
@@ -74,8 +73,9 @@ async function extractTranscript(
   variant: "primary" | "check",
   onCall: () => void,
   signal?: AbortSignal,
+  tenantScope = "server",
 ): Promise<Extraction> {
-  const key = extractionCacheKey(transcript.raw, `${provider.id}:${provider.model}`, variant);
+  const key = extractionCacheKey(transcript.raw, `${tenantScope}:${provider.id}:${provider.model}`, variant);
   const cached = readExtractionCache(key);
   if (cached) return cached;
 
@@ -170,13 +170,13 @@ export async function analyzeTranscripts(
   const providers = getConfiguredProviders(options.sessionKey);
   const fixture = findSampleCase(transcriptA, transcriptB);
 
-  if (fixture && (!providers.length || !options.preferLive)) {
+  // If no API key is configured, bundled sample cases run immediately in offline Sample Mode.
+  // Whenever any API key is provided (Anthropic prioritized by default), run live automatically.
+  if (!providers.length && fixture) {
     emit("scoring", "Computing deterministic verdicts and score ledgers…");
     return runEngine(transcriptA, transcriptB, fixture.outputs, {
       mode: "replay",
-      replayNote: providers.length
-        ? `Sample Mode for “${fixture.title}” (enable Force live AI to re-run with ${providers[0].label}).`
-        : `Sample Mode for “${fixture.title}” — LLM outputs are recorded; every verdict and score is computed live in code.`,
+      replayNote: `Sample Mode for “${fixture.title}” — LLM outputs are recorded; every verdict and score is computed live in code.`,
       providers: [fixture.recordedWith],
       llmCalls: 0,
       durationMs: Math.max(1, Date.now() - started),
@@ -194,10 +194,11 @@ export async function analyzeTranscripts(
   const hasDistinctSecondary = providers.length > 1;
   const runDualPass = Boolean(options.thorough || hasDistinctSecondary);
   const secondary = providers[1] ?? primary;
+  const tenantScope = options.sessionKey ? `sess:${sha256Short(options.sessionKey.apiKey)}` : "server";
 
   const providerKey = runDualPass
-    ? `${primary.id}:${primary.model}|${secondary.id}:${secondary.model}|dual`
-    : `${primary.id}:${primary.model}|fast`;
+    ? `${tenantScope}|${primary.id}:${primary.model}|${secondary.id}:${secondary.model}|dual`
+    : `${tenantScope}|${primary.id}:${primary.model}|fast`;
   const key = cacheKey(earlier.raw, later.raw, providerKey);
 
   const cached = readCache(key);
@@ -234,14 +235,14 @@ export async function analyzeTranscripts(
 
   if (runDualPass) {
     [extE, extL, checkE, checkL] = await Promise.all([
-      extractTranscript(primary, earlier, "primary", countCall, signal),
-      extractTranscript(primary, later, "primary", countCall, signal),
-      extractTranscript(secondary, earlier, "check", countCall, signal).catch((e) => {
+      extractTranscript(primary, earlier, "primary", countCall, signal, tenantScope),
+      extractTranscript(primary, later, "primary", countCall, signal, tenantScope),
+      extractTranscript(secondary, earlier, "check", countCall, signal, tenantScope).catch((e) => {
         if (e instanceof DOMException && e.name === "AbortError") throw e;
         warnings.push(`Second extraction pass (earlier) skipped: ${e instanceof Error ? e.message : String(e)}`);
         return null;
       }),
-      extractTranscript(secondary, later, "check", countCall, signal).catch((e) => {
+      extractTranscript(secondary, later, "check", countCall, signal, tenantScope).catch((e) => {
         if (e instanceof DOMException && e.name === "AbortError") throw e;
         warnings.push(`Second extraction pass (later) skipped: ${e instanceof Error ? e.message : String(e)}`);
         return null;
@@ -249,8 +250,8 @@ export async function analyzeTranscripts(
     ]);
   } else {
     [extE, extL] = await Promise.all([
-      extractTranscript(primary, earlier, "primary", countCall, signal),
-      extractTranscript(primary, later, "primary", countCall, signal),
+      extractTranscript(primary, earlier, "primary", countCall, signal, tenantScope),
+      extractTranscript(primary, later, "primary", countCall, signal, tenantScope),
     ]);
   }
 
